@@ -1,10 +1,5 @@
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  TerminalCommand,
-} from "@/components/ui/terminal";
 
 const BentoGrid = ({
   children,
@@ -14,16 +9,7 @@ const BentoGrid = ({
   className?: string;
 }) => {
   return (
-    <div className="border-t mt-8">
-      {/* Terminal Header */}
-      <div className="bg-background p-3 border-b">
-        <div className="flex items-center gap-2 mb-2">
-          <TrafficLightDots />
-          <TerminalPath>~/dashboard</TerminalPath>
-        </div>
-        <TerminalCommand>$ neofetch --components</TerminalCommand>
-      </div>
-      {/* Grid Content */}
+    <div className="mt-8">
       <div
         className={cn(
           "grid w-full auto-rows-auto grid-cols-3 gap-4 pt-4",
@@ -43,7 +29,6 @@ export interface BentoCardProps {
   Icon: any;
   isIconHidden?: boolean;
   makeAbsolute?: boolean;
-  terminalCmd?: string;
 }
 
 const BentoCard = ({
@@ -53,7 +38,6 @@ const BentoCard = ({
   Icon,
   isIconHidden = false,
   makeAbsolute = false,
-  terminalCmd,
 }: BentoCardProps) => (
   <div
     key={name}
@@ -74,11 +58,6 @@ const BentoCard = ({
       <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
         {name}
       </h3>
-      {terminalCmd && (
-        <span className="ml-auto text-xs font-mono text-muted-foreground">
-          {terminalCmd}
-        </span>
-      )}
     </div>
     <div className="flex-1">{background}</div>
   </div>

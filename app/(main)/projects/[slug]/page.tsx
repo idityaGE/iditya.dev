@@ -5,7 +5,6 @@ import type { Metadata } from "next/types";
 import { siteConfig } from "@/config/site.config";
 import { BackButton } from "@/features/blog/components/back-button";
 import { ScrollProgress } from "@/components/ui/magicui/scroll-progress";
-import { TerminalPath } from "@/components/ui/terminal";
 import { notFound } from "next/navigation";
 
 const getProjectFromSlug = (slug: string) => {
@@ -72,7 +71,7 @@ export default async function Page({
 
       {/* Fixed Back Button */}
       <div className="fixed top-24 border-y border-l px-3 py-1.5 right-[calc(50%+24rem)] z-50 hidden lg:inline-flex bg-background">
-        <BackButton href="/projects" label="← cd .." />
+        <BackButton href="/projects" label="← Back" />
       </div>
 
       <ScrollProgress
@@ -89,9 +88,6 @@ export default async function Page({
 
         {/* Content Block */}
         <div className="bg-background">
-          <div className="px-3 py-2 border-b bg-muted/20">
-            <TerminalPath>$ cat README.md | render</TerminalPath>
-          </div>
           <section
             id="content-section"
             className="relative w-full p-4"
@@ -103,7 +99,7 @@ export default async function Page({
 
         {/* Footer */}
         <div className="border-b bg-background px-3 py-2 flex items-center justify-center">
-          <BackButton href="/projects" label="← cd /projects" />
+          <BackButton href="/projects" label="← Back to projects" />
         </div>
       </div>
     </main>

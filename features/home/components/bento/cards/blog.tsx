@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Calendar, ExternalLink } from "lucide-react";
 import { getAllBlogPostsMeta } from "@/lib/mdx";
-import { GreenArrow, Tag } from "@/components/ui/terminal";
+import { GreenArrow, Tag } from "@/components/ui/display";
 
 export const BlogCard = async () => {
   const blogs = await getAllBlogPostsMeta();
@@ -45,7 +45,7 @@ export const BlogCard = async () => {
         href="/blogs"
         className="px-2.5 py-1.5 border-t flex items-center justify-between bg-muted/10 hover:bg-muted/30 transition-colors group"
       >
-        <span className="text-xs font-mono text-muted-foreground">$ cd /blogs</span>
+        <span className="text-xs font-mono text-muted-foreground">View all blogs</span>
         <div className="flex items-center gap-1">
           <span className="text-xs font-mono text-muted-foreground group-hover:text-green-500 transition-colors">
             show all ({blogs.length})

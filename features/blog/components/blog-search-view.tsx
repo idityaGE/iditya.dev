@@ -4,12 +4,8 @@ import * as React from "react";
 import Fuse from "fuse.js";
 import { BlogCard } from "@/features/blog/components/blog-card";
 import { Kbd } from "@/components/ui/kbd";
-import {
-  TerminalCommand,
-  TerminalPath,
-  BlinkingCursor,
-  Tag,
-} from "@/components/ui/terminal";
+import { SectionLabel,
+Tag, } from "@/components/ui/display";
 import type { BlogPostMeta } from "@/types";
 
 type BlogPostMetaWithSlug = BlogPostMeta & { slug: string };
@@ -113,11 +109,8 @@ export function BlogSearchView({ posts, allTags }: BlogSearchViewProps) {
     <div>
       {/* Search & Filters */}
       <div className="border-b bg-background p-3 mb-4">
-        <TerminalCommand className="mb-2">$ grep -i</TerminalCommand>
+        <SectionLabel className="mb-2">Search</SectionLabel>
         <div className="relative">
-          <div className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
-            <span className="text-green-500 text-xs font-mono">$</span>
-          </div>
           <input
             ref={inputRef}
             type="text"
@@ -126,7 +119,7 @@ export function BlogSearchView({ posts, allTags }: BlogSearchViewProps) {
             placeholder="search posts..."
             aria-label="Search blog posts"
             role="searchbox"
-            className="w-full bg-muted/50 border text-xs font-mono text-foreground placeholder:text-muted-foreground pl-7 pr-12 py-2 focus:outline-none focus:border-green-500/50 focus:ring-1 focus:ring-green-500/20 transition-colors"
+            className="w-full bg-muted/50 border text-xs font-mono text-foreground placeholder:text-muted-foreground pl-3 pr-12 py-2 focus:outline-none focus:border-green-500/50 focus:ring-1 focus:ring-green-500/20 transition-colors"
           />
           <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
             <Kbd className="text-[10px]">/</Kbd>
@@ -183,7 +176,7 @@ export function BlogSearchView({ posts, allTags }: BlogSearchViewProps) {
         {filteredPosts.length === 0 ? (
           <div className="bg-background p-6 text-center border-b">
             <p className="text-xs font-mono text-muted-foreground">
-              <span className="text-green-500">$</span> grep: no matches found
+              No matching posts found.
             </p>
             {hasActiveFilters && (
               <button
@@ -205,12 +198,10 @@ export function BlogSearchView({ posts, allTags }: BlogSearchViewProps) {
         )}
       </div>
 
-      {/* Footer */}
-      <div className="border-b bg-background px-3 py-2 flex items-center justify-between">
-        <TerminalPath>
-          $ results: {filteredPosts.length}/{posts.length} files
-        </TerminalPath>
-        <BlinkingCursor />
+      <div className="border-b bg-background px-3 py-2">
+        <span className="text-xs font-mono text-muted-foreground">
+          {filteredPosts.length} of {posts.length} posts
+        </span>
       </div>
     </div>
   );

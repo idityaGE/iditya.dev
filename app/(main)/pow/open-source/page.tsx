@@ -9,12 +9,9 @@ import {
   GitPullRequestClosed,
 } from "lucide-react";
 import { BackButton } from "@/features/blog/components/back-button";
-import { TerminalHeader } from "@/components/shared/TerminalHeader";
-import {
-  TerminalCommand,
-  TerminalPath,
-  Tag,
-} from "@/components/ui/terminal";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { SectionLabel,
+Tag, } from "@/components/ui/display";
 import { GITHUB_USERNAME } from "@/config/personal.config";
 
 export const metadata: Metadata = {
@@ -210,8 +207,7 @@ const OpenSourcePage = async () => {
 
   return (
     <div className="mt-10">
-      <TerminalHeader
-        path="~/pow/open-source"
+      <PageHeader
         title="Open Source"
         subtitle={`(${pullRequests.length} prs)`}
         actions={
@@ -228,7 +224,7 @@ const OpenSourcePage = async () => {
       />
 
       <div className="border-b bg-background p-3">
-        <TerminalCommand className="mb-1.5">$ gh search prs --author me</TerminalCommand>
+        <SectionLabel className="mb-1.5">Overview</SectionLabel>
         <p className="text-xs font-mono text-muted-foreground leading-relaxed">
           Public pull requests authored across GitHub, fetched from the REST
           Search API and cached with ISR. Open PRs, merged PRs, and closed
@@ -258,8 +254,10 @@ const OpenSourcePage = async () => {
       </div>
 
       <div className="border-b bg-background px-3 py-2 flex items-center justify-between">
-        <BackButton href="/pow" label="← cd .." />
-        <TerminalPath>source: github/search/issues</TerminalPath>
+        <BackButton href="/pow" label="← Back" />
+        <span className="text-xs font-mono text-muted-foreground">
+          Source: GitHub Search API
+        </span>
       </div>
     </div>
   );
@@ -350,7 +348,7 @@ const StatCell = ({
       >
         {value}
       </div>
-      <TerminalPath>{label}</TerminalPath>
+      <span className="text-xs font-mono text-muted-foreground">{label}</span>
     </div>
   );
 };
@@ -361,7 +359,7 @@ const GitHubError = ({ message }: { message: string }) => {
       <div className="flex items-start gap-2">
         <GitPullRequest size={12} className="mt-0.5 shrink-0 text-muted-foreground" />
         <div>
-          <TerminalCommand className="mb-1">warning</TerminalCommand>
+          <SectionLabel className="mb-1">Warning</SectionLabel>
           <p className="text-xs font-mono text-muted-foreground leading-relaxed">
             Could not load GitHub PRs right now: {message}. Public requests work
             without a token, but a token raises the rate limit.
@@ -478,7 +476,7 @@ const getStatusTextClass = (status?: PullRequestStatus) => {
 const EmptyState = () => {
   return (
     <div className="border bg-background p-6 text-center">
-      <TerminalCommand className="mb-2">$ ls pull-requests</TerminalCommand>
+      <SectionLabel className="mb-2">No results</SectionLabel>
       <p className="text-xs font-mono text-muted-foreground">
         No pull requests available from GitHub right now.
       </p>

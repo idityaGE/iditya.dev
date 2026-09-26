@@ -232,10 +232,9 @@ export function Sandbox({
       {/* ── Toolbar ─────────────────────────────────────────────────────── */}
       {!hideToolbar && (
         <div className="flex items-center justify-between border-b border-border bg-muted/30 px-3 py-1.5">
-          {/* Left: traffic-light dots + title */}
           <div className="flex items-center gap-2.5">
             <span className="font-mono text-[11px] text-muted-foreground select-none">
-              <span className="text-green-500">$</span> {displayTitle}
+              {displayTitle}
             </span>
           </div>
 

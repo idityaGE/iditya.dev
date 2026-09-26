@@ -2,12 +2,8 @@ import type { ProjectCardProps } from "@/types";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { ProjectButtons } from "../utils/project-card-utils";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  GreenArrow,
-  Tag,
-} from "@/components/ui/terminal";
+import { GreenArrow,
+Tag, } from "@/components/ui/display";
 import { BLUR_DATA_URL } from "@/lib/utils";
 
 const ProjectCard = ({
@@ -29,18 +25,6 @@ const ProjectCard = ({
 
       {/* Main card that moves on hover */}
       <div className="relative w-full h-full overflow-hidden border bg-background transition-transform duration-200 group-hover/project-card:-translate-x-1 group-hover/project-card:-translate-y-1">
-        {/* Terminal Header */}
-        <div className="px-2.5 py-2 bg-muted/70">
-          <div className="flex items-center gap-2">
-            <TrafficLightDots />
-            <TerminalPath
-              className="truncate"
-              style={{ viewTransitionName: `project-path-${slug}` } as React.CSSProperties}
-            >
-              ~/projects/{slug}
-            </TerminalPath>
-          </div>
-        </div>
 
         {/* Image Section */}
         <div className="w-full aspect-[10/5] overflow-hidden border-b">
@@ -111,8 +95,10 @@ const ProjectCard = ({
           href={projectUrl}
           className="border-t px-2.5 py-1.5 flex items-center justify-between bg-muted/20 hover:bg-muted/40 transition-colors"
         >
-          <TerminalPath>$ cd {slug}</TerminalPath>
-          <span className="text-xs font-mono text-green-500">enter →</span>
+          <span className="text-xs font-mono text-muted-foreground">
+            View project
+          </span>
+          <span className="text-xs font-mono text-green-500">View →</span>
         </Link>
       </div>
     </div>

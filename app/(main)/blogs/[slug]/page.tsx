@@ -8,13 +8,9 @@ import { ScrollProgress } from "@/components/ui/magicui/scroll-progress";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { ThemeImage } from "@/components/theme/theme-image";
 import { Calendar, User } from "lucide-react";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  TerminalCommand,
-  GreenArrow,
-  Tag,
-} from "@/components/ui/terminal";
+import { GreenArrow,
+SectionLabel,
+Tag, } from "@/components/ui/display";
 import { BASE_URL } from "@/config/personal.config";
 
 export async function generateMetadata({
@@ -97,17 +93,16 @@ export default async function Page({
 
       {/* Fixed Back Button */}
       <div className="fixed top-24 border-y border-l px-3 py-1.5 right-[calc(50%+24rem)] z-50 hidden lg:inline-flex bg-background">
-        <BackButton href="/blogs" label="← cd .." />
+        <BackButton href="/blogs" label="← Back" />
       </div>
 
       {/* Fixed TOC */}
       <aside className="hidden text-sm min-[1400px]:inline-flex">
         <div className="fixed top-24 left-[calc(50%+24rem)] z-50 border-y border-r bg-background">
           <div className="px-3 py-2 border-b">
-            <div className="flex items-center gap-2">
-              <TrafficLightDots size="sm" />
-              <TerminalPath className="text-xs">toc</TerminalPath>
-            </div>
+            <span className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider">
+              Contents
+            </span>
           </div>
           <ScrollProgress
             orientation="vertical"
@@ -119,23 +114,10 @@ export default async function Page({
         </div>
       </aside>
 
-      {/* Terminal Header */}
-      <div className="border-y bg-background p-3">
-        <div className="flex items-center gap-2">
-          <TrafficLightDots />
-          <TerminalPath
-            style={
-              { viewTransitionName: `blog-path-${slug}` } as React.CSSProperties
-            }
-          >
-            ~/blogs/{slug}
-          </TerminalPath>
-        </div>
-      </div>
 
       {/* Meta Info Block */}
       <div className="border-b bg-background p-3">
-        <TerminalCommand className="mb-2">$ git log --oneline</TerminalCommand>
+        <SectionLabel className="mb-2">Published</SectionLabel>
         <div
           className="flex items-center gap-4 text-xs font-mono"
           style={
@@ -191,7 +173,7 @@ export default async function Page({
       {/* Image Block */}
       {(metadata.darkImage || metadata.lightImage) && (
         <div className="border-b bg-background p-3">
-          <TerminalCommand className="mb-2">$ cat cover.png</TerminalCommand>
+          <SectionLabel className="mb-2">Cover</SectionLabel>
           <div
             style={
               {
@@ -214,9 +196,6 @@ export default async function Page({
 
       {/* Content Block */}
       <div className="bg-background">
-        <div className="px-3 py-2 border-b bg-muted/20">
-          <TerminalPath>$ cat content.md | render</TerminalPath>
-        </div>
         <article className="w-full leading-relaxed p-4">
           <Post />
         </article>
@@ -224,7 +203,7 @@ export default async function Page({
 
       {/* Footer */}
       <div className="border-b bg-background px-3 py-2 flex items-center justify-center">
-        <BackButton href="/blogs" label="← cd /blogs" />
+        <BackButton href="/blogs" label="← Back to blogs" />
       </div>
 
       {/* Scroll to top */}

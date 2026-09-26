@@ -1,5 +1,5 @@
 import { getAllBlogPostsMeta } from "@/lib/mdx";
-import { TerminalHeader } from "@/components/shared/TerminalHeader";
+import { PageHeader } from "@/components/shared/PageHeader";
 import {
   Tooltip,
   TooltipContent,
@@ -8,7 +8,7 @@ import {
 import { Rss } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { TerminalCommand } from "@/components/ui/terminal";
+import { SectionLabel } from "@/components/ui/display";
 import { BlogSearchView } from "@/features/blog/components/blog-search-view";
 
 export const metadata: Metadata = {
@@ -27,9 +27,7 @@ const Blogs = async () => {
 
   return (
     <div className="mt-10">
-      {/* Terminal Header */}
-      <TerminalHeader
-        path="~/blogs"
+      <PageHeader
         title="Blogs"
         subtitle={`(${posts.length} posts)`}
         actions={
@@ -46,7 +44,7 @@ const Blogs = async () => {
               </Link>
             </TooltipTrigger>
             <TooltipContent>
-              <p className="text-xs font-mono">$ subscribe --rss</p>
+              <p className="text-xs font-mono">Subscribe via RSS</p>
             </TooltipContent>
           </Tooltip>
         }
@@ -54,7 +52,7 @@ const Blogs = async () => {
 
       {/* Description Block */}
       <div className="border-b bg-background p-3 mb-4">
-        <TerminalCommand className="mb-1.5">$ cat readme.md</TerminalCommand>
+        <SectionLabel className="mb-1.5">Overview</SectionLabel>
         <p className="text-xs font-mono text-muted-foreground leading-relaxed">
           I like to write when I get stuck into some problem or learn something
           new which might help others. Here you'll find my thoughts, solutions,

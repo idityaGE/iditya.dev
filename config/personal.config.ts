@@ -90,7 +90,6 @@ export const LinkData = {
 };
 
 export const GITHUB_USERNAME = "idityaGE";
-export const LEETCODE_USERNAME = "idityage";
 export const BASE_URL = "https://iditya.dev";
 
 const skillList = {

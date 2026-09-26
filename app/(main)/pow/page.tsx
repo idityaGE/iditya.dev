@@ -1,15 +1,10 @@
 import { Construction } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { TerminalHeader } from "@/components/shared/TerminalHeader";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  TerminalCommand,
-  GreenArrow,
-  BlinkingCursor,
-  Tag,
-} from "@/components/ui/terminal";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { GreenArrow,
+SectionLabel,
+Tag, } from "@/components/ui/display";
 
 export const metadata: Metadata = {
   title: "Proof of Work",
@@ -47,16 +42,14 @@ const categories: PoWCategory[] = [
 const PoWPage = () => {
   return (
     <div className="mt-10">
-      {/* Terminal Header */}
-      <TerminalHeader 
-        path="~/pow"
+      <PageHeader
         title="Proof of Work"
         subtitle={`(${categories.length} categories)`}
       />
 
       {/* Description Block */}
       <div className="border-b bg-background p-3">
-        <TerminalCommand className="mb-1.5">$ cat readme.md</TerminalCommand>
+        <SectionLabel className="mb-1.5">Overview</SectionLabel>
         <p className="text-xs font-mono text-muted-foreground leading-relaxed">
           A collection of my work, contributions, and experiments across different domains.
         </p>
@@ -71,11 +64,6 @@ const PoWPage = () => {
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="border-b bg-background px-3 py-2 flex items-center justify-between">
-        <TerminalPath>$ ls -la | wc -l</TerminalPath>
-        <BlinkingCursor />
-      </div>
     </div>
   );
 };

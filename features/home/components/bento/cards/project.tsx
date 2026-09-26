@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProjectData } from "@/config/project.config";
 import { Folder, ExternalLink } from "lucide-react";
-import { GreenArrow, Tag } from "@/components/ui/terminal";
+import { GreenArrow, Tag } from "@/components/ui/display";
 
 export function Projects() {
   const featuredProjects = ProjectData.slice(0, 3);
@@ -44,7 +44,7 @@ export function Projects() {
         href="/projects"
         className="px-2.5 py-1.5 border-t flex items-center justify-between bg-muted/10 hover:bg-muted/30 transition-colors group"
       >
-        <span className="text-xs font-mono text-muted-foreground">$ cd /projects</span>
+        <span className="text-xs font-mono text-muted-foreground">View all projects</span>
         <div className="flex items-center gap-1">
           <span className="text-xs font-mono text-muted-foreground group-hover:text-green-500 transition-colors">
             show all ({ProjectData.length})

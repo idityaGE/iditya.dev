@@ -2,14 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Github } from "lucide-react";
 import { BackButton } from "@/features/blog/components/back-button";
-import { TerminalHeader } from "@/components/shared/TerminalHeader";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  TerminalCommand,
-  GreenArrow,
-  Tag,
-} from "@/components/ui/terminal";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { GreenArrow,
+SectionLabel,
+Tag, } from "@/components/ui/display";
 
 export const metadata: Metadata = {
   title: "Web3 Proof of Work",
@@ -72,16 +68,14 @@ const powItems: PoWItem[] = [
 const PoWPage = () => {
   return (
     <div className="mt-10">
-      {/* Terminal Header */}
-      <TerminalHeader 
-        path="~/pow/web-3"
+      <PageHeader
         title="Web3 / Solana"
         subtitle={`(${powItems.length} repos)`}
       />
 
       {/* Description Block */}
       <div className="border-b bg-background p-3">
-        <TerminalCommand className="mb-1.5">$ cat readme.md</TerminalCommand>
+        <SectionLabel className="mb-1.5">Overview</SectionLabel>
         <p className="text-xs font-mono text-muted-foreground leading-relaxed">
           My journey into the Solana ecosystem — from learning the fundamentals to building 
           real-world applications and experimenting with cutting-edge blockchain technology.
@@ -99,8 +93,10 @@ const PoWPage = () => {
 
       {/* Footer */}
       <div className="border-b bg-background px-3 py-2 flex items-center justify-between">
-        <BackButton href="/pow" label="← cd .." />
-        <TerminalPath>total: {powItems.length}</TerminalPath>
+        <BackButton href="/pow" label="← Back" />
+        <span className="text-xs font-mono text-muted-foreground">
+          {powItems.length} projects
+        </span>
       </div>
     </div>
   );

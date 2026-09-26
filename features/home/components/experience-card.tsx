@@ -6,26 +6,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { ExperienceData } from "@/config/personal.config";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  TerminalCommand,
-  GreenArrow,
-  Tag,
-  BlinkingCursor,
-} from "@/components/ui/terminal";
+import { GreenArrow,
+SectionLabel,
+Tag, } from "@/components/ui/display";
 
 function ExperienceDetails({ experience }: { experience: ExperienceItemProps }) {
   const duration = `${experience.startDate} - ${experience.endDate}`;
 
   return (
     <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px">
-      {/* Terminal Header Block */}
+      {/* Company header */}
       <div className="bg-background p-3 md:col-span-2 border-b">
-        <div className="flex items-center gap-2 mb-2">
-          <TrafficLightDots />
-          <TerminalPath>~/career/{experience.company.toLowerCase().replace(/\s+/g, '-')}</TerminalPath>
-        </div>
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-muted border flex items-center justify-center flex-shrink-0">
             {experience.logo ? (
@@ -62,7 +53,7 @@ function ExperienceDetails({ experience }: { experience: ExperienceItemProps }) 
 
       {/* Meta Info Block */}
       <div className="bg-background p-3 border-b md:border-r">
-        <TerminalCommand className="mb-1.5">$ info</TerminalCommand>
+        <SectionLabel className="mb-1.5">Details</SectionLabel>
         <div className="space-y-1 text-xs font-mono">
           <div className="flex items-center gap-2">
             <Calendar size={11} className="text-muted-foreground" />
@@ -77,7 +68,7 @@ function ExperienceDetails({ experience }: { experience: ExperienceItemProps }) 
 
       {/* Tech Stack Block */}
       <div className="bg-background p-3 border-b">
-        <TerminalCommand className="mb-1.5">$ stack</TerminalCommand>
+        <SectionLabel className="mb-1.5">Stack</SectionLabel>
         <div className="flex flex-wrap gap-1">
           {experience.techStack.slice(0, 8).map((tech) => (
             <Tag key={tech}>{tech}</Tag>
@@ -87,7 +78,7 @@ function ExperienceDetails({ experience }: { experience: ExperienceItemProps }) 
 
       {/* Description Block */}
       <div className="bg-background p-3 md:col-span-2">
-        <TerminalCommand className="mb-1.5">$ output</TerminalCommand>
+        <SectionLabel className="mb-1.5">Highlights</SectionLabel>
         <ul className="space-y-1 text-xs font-mono text-muted-foreground">
           {experience.description.map((item) => (
             <li key={item} className="flex gap-2">
@@ -110,16 +101,13 @@ export function ExperienceSection() {
 
   return (
     <div className="mt-10">
-      {/* Terminal-style Section Header */}
       <div className="border-t bg-background p-3">
-        <div className="flex items-center gap-2 mb-2">
-          <TrafficLightDots />
-          <TerminalPath>~/experience | wc -l</TerminalPath>
-        </div>
         <div className="flex items-center gap-2">
           <Briefcase size={16} className="text-muted-foreground" />
           <h2 className="text-sm font-bold font-mono uppercase tracking-wider">Experience</h2>
-          <TerminalPath>({ExperienceData.length} entries)</TerminalPath>
+          <span className="text-xs font-mono text-muted-foreground">
+            ({ExperienceData.length} entries)
+          </span>
         </div>
       </div>
 
@@ -128,7 +116,7 @@ export function ExperienceSection() {
         {/* Left Sidebar - Company Tabs */}
         <div className="w-full md:w-44 flex md:flex-col overflow-x-auto md:overflow-x-visible bg-background border-r">
           <div className="hidden md:block px-2 py-1 border-b">
-            <TerminalPath>$ ls companies/</TerminalPath>
+            <SectionLabel>Companies</SectionLabel>
           </div>
           {ExperienceData.map((exp, idx) => (
             <button
@@ -146,9 +134,6 @@ export function ExperienceSection() {
               {exp.company}
             </button>
           ))}
-          <div className="hidden md:flex flex-1 items-end p-3">
-            <BlinkingCursor />
-          </div>
         </div>
 
         {/* Right Content Area - Bento Style */}

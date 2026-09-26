@@ -1,6 +1,6 @@
 import { ExternalLink, Github } from "lucide-react";
 import React from "react";
-import { Tag } from "@/components/ui/terminal";
+import { Tag } from "@/components/ui/display";
 
 const BUTTON_CLASSES =
   "inline-flex items-center px-3 py-1.5 border hover:text-green-500 text-sm font-medium font-mono transition-colors";

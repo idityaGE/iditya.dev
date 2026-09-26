@@ -219,9 +219,9 @@ export function CommandMenu({ blogs = EMPTY_BLOGS, projects = EMPTY_PROJECTS }: 
       <button
         onClick={() => setOpen(true)}
         className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-green-500 transition-colors font-mono"
+        aria-label="Open command menu"
       >
-        <span className="text-green-500">$</span>
-        <span className="hidden sm:inline">cmd</span>
+        <span className="hidden sm:inline">Search</span>
         <Kbd className="pointer-events-none text-xs">
           ⌘ K
         </Kbd>

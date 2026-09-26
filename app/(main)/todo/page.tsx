@@ -6,13 +6,9 @@ import remarkGfm from 'remark-gfm'
 import { Suspense } from "react";
 import { RefreshCw } from "lucide-react";
 import type { Metadata } from "next";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  TerminalCommand,
-  AvailabilityDot,
-  Tag,
-} from "@/components/ui/terminal";
+import { AvailabilityDot,
+Tag, } from "@/components/ui/display";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 export const metadata: Metadata = {
   title: "To-Do List",
@@ -57,19 +53,19 @@ const TodoSkeleton = () => (
 const ErrorState = () => (
   <div className="border bg-background">
     <div className="px-3 py-2 border-b bg-muted/20">
-      <span className="text-xs font-mono text-red-500">$ error</span>
+      <span className="text-xs font-mono text-red-500">Error</span>
     </div>
     <div className="flex flex-col items-center justify-center py-8 text-center p-3">
       <div className="w-10 h-10 border bg-red-500/10 flex items-center justify-center mb-3">
         <RefreshCw className="h-5 w-5 text-red-500" />
       </div>
-      <p className="text-xs font-mono text-muted-foreground mb-1">→ error: failed to fetch notion data</p>
-      <p className="text-xs font-mono text-muted-foreground mb-3">unable to sync with remote source</p>
+      <p className="text-xs font-mono text-muted-foreground mb-1">Failed to fetch Notion data.</p>
+      <p className="text-xs font-mono text-muted-foreground mb-3">Unable to sync with the remote source.</p>
       <a
         href="/todo"
         className="px-3 py-1.5 text-xs font-mono border bg-muted hover:bg-muted/80 transition-colors inline-block"
       >
-        $ retry
+        Retry
       </a>
     </div>
   </div>
@@ -84,14 +80,9 @@ const ToDoPage = async () => {
 
     return (
       <div className="mt-10">
-        {/* Terminal Header */}
-        <div className="border-y bg-background p-3">
-          <div className="flex items-center gap-2 mb-2">
-            <TrafficLightDots />
-            <TerminalPath>~/todo</TerminalPath>
-          </div>
-          <div className="flex items-center justify-between">
-            <h1 className="text-sm font-bold font-mono uppercase tracking-wider">To-Do List</h1>
+        <PageHeader
+          title="To-Do List"
+          actions={
             <Tag>
               {today.toLocaleDateString("en-US", {
                 weekday: "short",
@@ -99,14 +90,11 @@ const ToDoPage = async () => {
                 day: "numeric",
               })}
             </Tag>
-          </div>
-        </div>
+          }
+        />
 
         {/* Content Block */}
         <div className="bg-background">
-          <div className="px-3 py-2 border-b bg-muted/20">
-            <TerminalPath>$ cat tasks.md | render</TerminalPath>
-          </div>
           <div className="p-3">
             <Suspense fallback={<TodoSkeleton />}>
               <MDXRemote
@@ -120,11 +108,11 @@ const ToDoPage = async () => {
 
         {/* Footer */}
         <div className="border-y bg-background px-3 py-2 flex items-center justify-between">
-          <TerminalPath className="flex items-center gap-1">
+          <span className="flex items-center gap-1 text-xs font-mono text-muted-foreground">
             <AvailabilityDot />
-            synced from notion
-          </TerminalPath>
-          <TerminalPath>ttl: 5min</TerminalPath>
+            synced from Notion
+          </span>
+          <span className="text-xs font-mono text-muted-foreground">Refreshes every 5 minutes</span>
         </div>
       </div>
     );
@@ -132,13 +120,7 @@ const ToDoPage = async () => {
     console.error("Error loading Notion content:", error);
     return (
       <div className="mt-10">
-        {/* Terminal Header */}
-        <div className="border border-b-0 bg-background p-3">
-          <div className="flex items-center gap-2 mb-2">
-            <TrafficLightDots />
-            <TerminalPath>~/todo</TerminalPath>
-          </div>
-        </div>
+        <PageHeader title="To-Do List" />
         <ErrorState />
       </div>
     );

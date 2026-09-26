@@ -19,25 +19,15 @@ const GlobalError = ({
       <body className="bg-[oklch(0.145_0_0)] text-[oklch(0.985_0_0)] font-[JetBrains_Mono,monospace] antialiased">
         <div className="h-screen w-full flex flex-col items-center justify-center px-3">
           <div className="w-full max-w-sm border border-[rgb(255_255_255/0.18)]">
-            {/* Terminal Header */}
             <div className="px-3 py-2 border-b border-[rgb(255_255_255/0.18)] bg-[oklch(0.21_0_0)]">
-              <div className="flex items-center gap-2">
-                <div className="flex gap-1">
-                  <span className="w-2 h-2 bg-red-500/80" />
-                  <span className="w-2 h-2 bg-yellow-500/80" />
-                  <span className="w-2 h-2 bg-green-500/80" />
-                </div>
-                <span className="text-xs text-[oklch(0.75_0_0)]">~/error</span>
-              </div>
+              <h1 className="text-sm font-bold uppercase tracking-wider">
+                Something went wrong
+              </h1>
             </div>
 
-            {/* Error Output */}
             <div className="p-3 space-y-3">
-              <div className="text-xs text-[oklch(0.75_0_0)] uppercase tracking-wider">
-                $ process status
-              </div>
               <p className="text-xs text-red-500">
-                error: segmentation fault (core dumped)
+                The application encountered an unexpected error.
               </p>
               <div className="flex items-center gap-2 text-xs text-[oklch(0.75_0_0)]">
                 <span className="text-green-500">→</span>
@@ -60,13 +50,13 @@ const GlobalError = ({
                 href="/"
                 className="text-xs text-[oklch(0.75_0_0)] hover:text-green-500 transition-colors flex items-center gap-1.5"
               >
-                <span className="text-green-500">$</span> cd /home
+                Return home
               </Link>
               <button
                 onClick={() => reset()}
                 className="text-xs text-[oklch(0.75_0_0)] hover:text-green-500 transition-colors flex items-center gap-1.5"
               >
-                <span className="text-green-500">$</span> retry
+                Retry
               </button>
             </div>
           </div>

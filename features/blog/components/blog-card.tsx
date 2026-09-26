@@ -2,13 +2,9 @@ import type { BlogPostMeta } from "@/types";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { getImageSrc, BLUR_DATA_URL } from "@/lib/utils";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  TerminalCommand,
-  GreenArrow,
-  Tag,
-} from "@/components/ui/terminal";
+import { GreenArrow,
+SectionLabel,
+Tag, } from "@/components/ui/display";
 
 export function BlogCard({
   blog,
@@ -29,29 +25,13 @@ export function BlogCard({
 
       {/* Main card that moves on hover */}
       <div className="relative flex flex-col overflow-hidden transition-transform duration-200 bg-background border group-hover/blog-card:-translate-x-1 group-hover/blog-card:-translate-y-1">
-        {/* Terminal Header */}
-        <div className="px-2 py-1.5 bg-muted/70">
-          <div className="flex items-center gap-2">
-            <TrafficLightDots />
-            <TerminalPath
-              className="truncate"
-              style={
-                {
-                  viewTransitionName: `blog-path-${blog.slug}`,
-                } as React.CSSProperties
-              }
-            >
-              ~/blogs/{blog.slug}
-            </TerminalPath>
-          </div>
-        </div>
 
         <div className="flex flex-col-reverse md:flex-row">
           {/* Content Section */}
           <div className="flex flex-col w-full md:w-2/3 min-h-0 gap-px">
             {/* Title & Description Block */}
             <div className="bg-background p-1.5 h-full">
-              <TerminalCommand className="mb-1">$ info</TerminalCommand>
+              <SectionLabel className="mb-1">Overview</SectionLabel>
               <Link
                 href={blogUrl}
                 className="block group/link"
@@ -79,7 +59,7 @@ export function BlogCard({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px border-t">
               {/* Tags Block */}
               <div className="bg-background p-1.5 border-r">
-                <TerminalCommand className="mb-1">$ tags</TerminalCommand>
+                <SectionLabel className="mb-1">Topics</SectionLabel>
                 <div className="relative max-h-[52px] overflow-hidden">
                   <div
                     className="flex items-start gap-1 flex-wrap"
@@ -105,7 +85,7 @@ export function BlogCard({
 
               {/* Meta Block */}
               <div className="bg-background p-1.5 border-t md:border-t-0">
-                <TerminalCommand className="mb-1">$ meta</TerminalCommand>
+                <SectionLabel className="mb-1">Details</SectionLabel>
                 <div
                   className="flex flex-col gap-1 mt-auto shrink-0 py-1 md:py-0"
                   style={
@@ -175,8 +155,10 @@ export function BlogCard({
           href={blogUrl}
           className="border-t px-2.5 py-1.5 flex items-center justify-between bg-muted/20 hover:bg-muted/40 transition-colors"
         >
-          <TerminalPath>$ cat {blog.slug}.mdx</TerminalPath>
-          <span className="text-xs font-mono text-green-500">enter →</span>
+          <span className="text-xs font-mono text-muted-foreground">
+            Read article
+          </span>
+          <span className="text-xs font-mono text-green-500">View →</span>
         </Link>
       </div>
     </div>

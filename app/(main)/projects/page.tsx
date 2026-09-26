@@ -3,19 +3,14 @@ import { ProjectData } from "@/config/project.config";
 import { LinkData } from "@/config/personal.config";
 import { Mail, AlertTriangle, Rss } from "lucide-react";
 import Link from "next/link";
-import { TerminalHeader } from "@/components/shared/TerminalHeader";
+import { PageHeader } from "@/components/shared/PageHeader";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { Metadata } from "next";
-import {
-  TerminalPath,
-  TerminalCommand,
-  GreenArrow,
-  BlinkingCursor,
-} from "@/components/ui/terminal";
+import { GreenArrow, SectionLabel } from "@/components/ui/display";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -32,9 +27,7 @@ const Projects = () => {
 
   return (
     <div className="mt-10">
-      {/* Terminal Header */}
-      <TerminalHeader
-        path="~/projects"
+      <PageHeader
         title="Projects"
         subtitle={`(${ProjectData.length} repos)`}
         actions={
@@ -51,7 +44,7 @@ const Projects = () => {
               </Link>
             </TooltipTrigger>
             <TooltipContent>
-              <p className="text-xs font-mono">$ subscribe --rss</p>
+              <p className="text-xs font-mono">Subscribe via RSS</p>
             </TooltipContent>
           </Tooltip>
         }
@@ -59,7 +52,7 @@ const Projects = () => {
 
       {/* Description Block */}
       <div className="border-b bg-background p-3">
-        <TerminalCommand className="mb-1.5">$ cat readme.md</TerminalCommand>
+        <SectionLabel className="mb-1.5">Overview</SectionLabel>
         <p className="text-xs font-mono text-muted-foreground leading-relaxed mb-2">
           I love building side projects that solve either my own or someone
           else's problems. Here is an extensive list of all the stuff I have
@@ -86,10 +79,9 @@ const Projects = () => {
             className="text-yellow-500 mt-0.5 shrink-0"
           />
           <div>
-            <TerminalCommand className="text-yellow-500 mb-1">
-              {" "}
-              warning
-            </TerminalCommand>
+            <SectionLabel className="text-yellow-500 mb-1">
+              Warning
+            </SectionLabel>
             <p className="text-xs font-mono text-muted-foreground">
               Projects hosted on free services may enter hibernation mode.{" "}
               <Link
@@ -107,7 +99,6 @@ const Projects = () => {
       <div className="mt-8">
         {ProjectData.length === 0 ? (
           <div className="bg-background p-6 text-center">
-            <p className="text-xs font-mono text-muted-foreground">$ ls -la</p>
             <p className="text-sm font-mono text-muted-foreground mt-2">
               → No projects found
             </p>
@@ -129,10 +120,10 @@ const Projects = () => {
         )}
       </div>
 
-      {/* Footer */}
-      <div className="border-b bg-background px-3 py-2 flex items-center justify-between">
-        <TerminalPath>$ total: {ProjectData.length} repos</TerminalPath>
-        <BlinkingCursor />
+      <div className="border-b bg-background px-3 py-2">
+        <span className="text-xs font-mono text-muted-foreground">
+          {ProjectData.length} projects
+        </span>
       </div>
     </div>
   );

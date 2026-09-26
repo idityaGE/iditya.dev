@@ -1,12 +1,8 @@
 import type { ProjectCardProps } from "@/types";
 import Image from "next/image";
 import { ProjectButtons, TechStackList } from "../utils/project-card-utils";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  TerminalCommand,
-  GreenArrow,
-} from "@/components/ui/terminal";
+import { GreenArrow,
+SectionLabel, } from "@/components/ui/display";
 import { BLUR_DATA_URL } from "@/lib/utils";
 
 /**
@@ -24,25 +20,13 @@ const ProjectDetailCard = ({
 }: ProjectCardProps) => {
   return (
     <div className="relative flex flex-col overflow-hidden bg-background border-y">
-      {/* Terminal Header */}
-      <div className="px-2 py-1.5 bg-muted/70">
-        <div className="flex items-center gap-2">
-          <TrafficLightDots />
-          <TerminalPath
-            className="truncate"
-            style={{ viewTransitionName: `project-path-${slug}` } as React.CSSProperties}
-          >
-            ~/projects/{slug}
-          </TerminalPath>
-        </div>
-      </div>
 
       <div className="flex flex-col-reverse md:flex-row">
         {/* Content Section */}
         <div className="flex flex-col w-full md:w-2/3 min-h-0 gap-px">
           {/* Title & Description Block */}
           <div className="bg-background p-1.5 h-full">
-            <TerminalCommand className="mb-1">$ info</TerminalCommand>
+            <SectionLabel className="mb-1">Overview</SectionLabel>
             <div>
               <div className="flex items-start gap-2 mb-1">
                 <GreenArrow />
@@ -65,13 +49,13 @@ const ProjectDetailCard = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-px border-t">
             {/* Tech Stack Block */}
             <div className="bg-background p-1.5 border-r">
-              <TerminalCommand className="mb-1">$ stack</TerminalCommand>
+              <SectionLabel className="mb-1">Stack</SectionLabel>
               <TechStackList techStack={techStack} maxVisible={3} slug={slug} />
             </div>
 
             {/* Actions Block */}
             <div className="bg-background p-1.5 border-t md:border-t-0">
-              <TerminalCommand className="mb-1">$ links</TerminalCommand>
+              <SectionLabel className="mb-1">Links</SectionLabel>
               <ProjectButtons
                 githubLink={githubLink}
                 liveLink={liveLink}

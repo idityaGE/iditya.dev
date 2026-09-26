@@ -96,7 +96,6 @@ export function ScriptCopyBtn({
         <div className="relative group">
           <div className="font-mono overflow-hidden border border-border bg-muted dark:bg-card">
             <div className="flex items-start py-3 px-4 pr-10">
-              <span className="text-green-500 font-mono text-sm mr-2 select-none flex-shrink-0">$</span>
               {highlightedCode ? (
                 <div
                   className={`[&>pre]:overflow-x-auto [&>pre]:bg-transparent! [&>pre]:p-0! [&>pre]:m-0! [&>pre]:font-mono text-sm [&>pre::-webkit-scrollbar]:hidden [&>pre]:[scrollbar-width:none] [&>pre]:[-ms-overflow-style:none] flex-1 min-w-0`}

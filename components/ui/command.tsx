@@ -76,7 +76,6 @@ function CommandInput({
       data-slot="command-input-wrapper"
       className="flex h-10 items-center gap-2 border-b border-border px-3 bg-background"
     >
-      <span className="text-green-500 text-xs">$</span>
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(

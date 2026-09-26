@@ -2,32 +2,21 @@ import React from "react";
 import { LinkData, GITHUB_USERNAME } from "@/config/personal.config";
 import { Mail, Github, Twitter, Linkedin } from "lucide-react";
 import Link from "next/link";
-import {
-  TrafficLightDots,
-  TerminalPath,
-  TerminalCommand,
-  GreenArrow,
-  AvailabilityDot,
-} from "@/components/ui/terminal";
+import { GreenArrow,
+AvailabilityDot,
+SectionLabel, } from "@/components/ui/display";
 
 const currentYear = new Date().getFullYear();
 
 export const Footer = () => {
   return (
     <footer className="mt-8 text-sm w-full flex-shrink-0">
-      {/* Terminal Header */}
-      <div className="border-y bg-background px-3 py-2">
-        <div className="flex items-center gap-2">
-          <TrafficLightDots />
-          <TerminalPath>~/footer</TerminalPath>
-        </div>
-      </div>
 
       {/* Main Footer Content */}
       <div className="">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px">
           <div className="bg-background p-3 border-b md:border-r md:border-b-0">
-            <TerminalCommand className="mb-2">$ connect</TerminalCommand>
+            <SectionLabel className="mb-2">Connect</SectionLabel>
             <div className="flex items-center gap-1">
               <Link
                 href={LinkData.github}
@@ -67,7 +56,7 @@ export const Footer = () => {
           </div>
 
           <div className="bg-background p-3 border-b md:border-r md:border-b-0">
-            <TerminalCommand className="mb-2">$ sitemap</TerminalCommand>
+            <SectionLabel className="mb-2">Sitemap</SectionLabel>
             <div className="flex flex-wrap gap-x-3 gap-y-1">
               <Link href="/" className="text-xs font-mono text-muted-foreground hover:text-green-500 transition-colors">
                 <GreenArrow /> home
@@ -88,7 +77,7 @@ export const Footer = () => {
           </div>
 
           <div className="bg-background p-3">
-            <TerminalCommand className="mb-2">$ status</TerminalCommand>
+            <SectionLabel className="mb-2">Status</SectionLabel>
             <div className="space-y-1">
               <p className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
                 <AvailabilityDot />

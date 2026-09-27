@@ -10,7 +10,7 @@ const currentYear = new Date().getFullYear();
 
 export const Footer = () => {
   return (
-    <footer className="mt-8 text-sm w-full flex-shrink-0">
+    <footer className="mt-8 text-sm w-full flex-shrink-0 border-t">
 
       {/* Main Footer Content */}
       <div className="">

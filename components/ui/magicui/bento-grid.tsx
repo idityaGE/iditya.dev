@@ -9,15 +9,13 @@ const BentoGrid = ({
   className?: string;
 }) => {
   return (
-    <div className="mt-8">
-      <div
-        className={cn(
-          "grid w-full auto-rows-auto grid-cols-3 gap-4 pt-4",
-          className,
-        )}
-      >
-        {children}
-      </div>
+    <div
+      className={cn(
+        "mt-8 grid w-full auto-rows-auto grid-cols-1 gap-4",
+        className,
+      )}
+    >
+      {children}
     </div>
   );
 };
@@ -42,14 +40,14 @@ const BentoCard = ({
   <div
     key={name}
     className={cn(
-      "group relative col-span-3 flex flex-col justify-start overflow-hidden bg-background border border-border",
+      "relative col-span-1 flex flex-col justify-start overflow-hidden border bg-background",
       className,
     )}
   >
     {/* Card Header */}
     <div
       className={cn(
-        "pointer-events-none z-10 flex gap-2 px-2.5 py-1.5 items-center w-full border-b bg-muted/70",
+        "pointer-events-none z-10 flex w-full items-center gap-2 border-b bg-muted/70 px-3 py-2",
         isIconHidden && "hidden",
         makeAbsolute && "absolute",
       )}

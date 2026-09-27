@@ -31,30 +31,31 @@ const socialLinks = [
 
 export function ConnectCard() {
   return (
-    <div className="h-full flex flex-col">
-      {/* Links Grid */}
-      <div className="flex-1 grid grid-cols-2 gap-px bg-border">
-        {socialLinks.map((link) => (
-          <Link
-            key={link.name}
-            href={link.url}
-            target={link.name !== "email" ? "_blank" : undefined}
-            rel="noopener noreferrer"
-            className="group bg-background p-2.5 hover:bg-muted/30 transition-colors flex flex-col justify-center"
-          >
-            <div className="flex items-center gap-2 mb-1">
-              <link.icon size={12} className="text-muted-foreground group-hover:text-green-500 transition-colors" />
-              <span className="text-xs font-mono text-muted-foreground uppercase">{link.name}</span>
-            </div>
-            <div className="flex items-center gap-1.5 pl-5">
-              <span className="text-green-500 text-xs font-mono">→</span>
-              <span className="text-xs font-mono text-foreground group-hover:text-green-500 transition-colors truncate">
+    <div className="grid h-full grid-cols-2 gap-px bg-border md:grid-cols-4">
+      {socialLinks.map((link) => (
+        <Link
+          key={link.name}
+          href={link.url}
+          target={link.name !== "email" ? "_blank" : undefined}
+          rel={link.name !== "email" ? "noopener noreferrer" : undefined}
+          className="group relative z-0 flex min-w-0 items-center gap-3 bg-background p-4 transition-[transform,box-shadow,background-color] duration-150 hover:z-10 hover:-translate-x-px hover:-translate-y-px hover:bg-muted/30 hover:shadow-[1px_1px_0_0_var(--border)] sm:p-5"
+        >
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center border bg-muted/20 text-muted-foreground transition-colors group-hover:border-green-500/50 group-hover:text-green-500">
+            <link.icon size={14} />
+          </span>
+          <span className="min-w-0">
+            <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              {link.name}
+            </span>
+            <span className="mt-0.5 flex min-w-0 items-center gap-1.5">
+              <span className="font-mono text-xs text-green-500">→</span>
+              <span className="truncate font-mono text-xs text-foreground transition-colors group-hover:text-green-500">
                 {link.handle}
               </span>
-            </div>
-          </Link>
-        ))}
-      </div>
+            </span>
+          </span>
+        </Link>
+      ))}
     </div>
   );
 }

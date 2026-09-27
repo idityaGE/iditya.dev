@@ -212,6 +212,31 @@ body {
   letter-spacing: var(--tracking-normal);
 }
 
+.home-dot-grid {
+  position: relative;
+  background-color: var(--background);
+}
+
+.home-dot-grid::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgb(34 197 94 / 0.34) 1px,
+    transparent 1px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+  content: "";
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
 .border,
 .border-t,
 .border-b,
@@ -317,6 +342,25 @@ section details {
 article details[open] summary,
 section details[open] summary {
   margin-bottom: 0.5rem;
+}
+
+.experience-disclosure,
+.experience-disclosure[open] > summary {
+  margin-bottom: 0;
+}
+
+.experience-disclosure > summary {
+  display: flex;
+  padding-left: 1rem;
+  list-style: none;
+}
+
+.experience-disclosure > summary::before {
+  content: none;
+}
+
+.experience-disclosure > summary > * {
+  display: flex;
 }
 
 /* MDX List Styling */

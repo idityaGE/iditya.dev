@@ -11,22 +11,22 @@ import {
 export const Bento = () => {
   const features: BentoCardProps[] = [
     {
-      Icon: Atom,
-      name: "projects",
-      background: <Projects />,
-      className: "md:col-start-1 md:col-end-5 md:row-start-1 md:row-end-2",
-    },
-    {
       Icon: Link,
       name: "connect",
       background: <ConnectCard />,
-      className: "md:col-start-1 md:col-end-3 md:row-start-2 md:row-end-3",
+      className: "md:col-span-4",
+    },
+    {
+      Icon: Atom,
+      name: "projects",
+      background: <Projects />,
+      className: "md:col-span-4",
     },
     {
       Icon: BookIcon,
       name: "blogs",
       background: <BlogCard />,
-      className: "md:col-start-3 md:col-end-5 md:row-start-2 md:row-end-3",
+      className: "md:col-span-4",
     },
   ];
 

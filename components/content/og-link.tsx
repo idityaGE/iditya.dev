@@ -44,7 +44,7 @@ export async function OgLink({ url }: { url: string }) {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-green-500 hover:text-green-400 underline underline-offset-4 decoration-green-500/30 flex items-center gap-2 my-6 font-mono text-sm"
+        className="text-brand hover:text-brand/80 underline underline-offset-4 decoration-brand/30 flex items-center gap-2 my-6 font-mono text-sm"
       >
         <Link2 size={16} />
         <span>{url}</span>

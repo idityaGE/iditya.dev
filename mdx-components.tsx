@@ -19,23 +19,23 @@ import { Code } from "@/components/content/code";
 import { MorphingImage } from "@/components/content/morphing-image";
 
 const styles = {
-  h1: "text-2xl font-bold font-mono tracking-tight mt-12 mb-6 scroll-m-20 first:mt-0 group flex items-center gap-3 before:content-['#'] before:text-green-500 before:text-lg before:font-normal",
-  h2: "text-xl font-semibold font-mono tracking-tight mt-10 mb-5 scroll-m-20 border-b border-border pb-2 first:mt-0 group flex items-center gap-2 before:content-['##'] before:text-green-500/70 before:text-sm before:font-normal",
-  h3: "text-lg font-semibold font-mono tracking-tight mt-8 mb-4 scroll-m-20 group flex items-center gap-2 before:content-['→'] before:text-green-500 before:text-sm",
-  h4: "text-base font-semibold font-mono tracking-tight mt-6 mb-3 scroll-m-20 group text-foreground/90",
-  h5: "text-sm font-semibold font-mono tracking-tight mt-5 mb-3 scroll-m-20 group text-muted-foreground",
-  h6: "text-sm font-medium font-mono tracking-tight mt-4 mb-2 scroll-m-20 group text-muted-foreground uppercase tracking-wider",
-  p: "leading-7 [&:not(:first-child)]:mt-5 text-sm font-mono text-foreground/90",
-  a: "font-mono text-green-500 hover:text-green-400 underline underline-offset-4 decoration-green-500/30 hover:decoration-green-400 transition-colors",
-  ul: "my-5 ml-2 space-y-2 font-mono text-sm list-none",
-  ol: "my-5 ml-2 font-mono text-sm list-none",
+  h1: "mt-12 mb-6 scroll-m-20 text-2xl font-semibold tracking-tight first:mt-0",
+  h2: "mt-10 mb-5 scroll-m-20 border-b border-border pb-3 text-xl font-semibold tracking-tight first:mt-0",
+  h3: "mt-8 mb-4 scroll-m-20 text-lg font-semibold tracking-tight",
+  h4: "mt-6 mb-3 scroll-m-20 text-base font-semibold tracking-tight text-foreground/90",
+  h5: "mt-5 mb-3 scroll-m-20 text-sm font-semibold tracking-tight text-muted-foreground",
+  h6: "mt-4 mb-2 scroll-m-20 text-sm font-medium uppercase tracking-wider text-muted-foreground",
+  p: "leading-7 [&:not(:first-child)]:mt-5 text-sm text-foreground/90",
+  a: "text-foreground underline underline-offset-4 decoration-foreground/30 transition-colors hover:decoration-foreground",
+  ul: "my-5 ml-2 space-y-2 text-sm list-none",
+  ol: "my-5 ml-2 text-sm list-none",
   li: "leading-7 flex items-start gap-2",
   blockquote:
-    "mt-6 mb-6 border-l-2 border-green-500 pl-4 py-2 font-mono text-sm text-muted-foreground bg-muted/30",
+    "mt-6 mb-6 border-l-2 border-foreground bg-muted/30 py-2 pl-4 text-sm text-muted-foreground",
   strong: "font-semibold text-foreground",
   em: "italic text-muted-foreground",
   del: "line-through opacity-60",
-  code: "relative bg-muted px-1.5 py-0.5 font-mono text-sm text-green-500",
+  code: "relative bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground",
 };
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {

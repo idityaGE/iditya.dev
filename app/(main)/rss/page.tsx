@@ -1,7 +1,7 @@
 import { Rss } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { GreenArrow, SectionLabel } from "@/components/ui/display";
+import { AccentMark, SectionLabel } from "@/components/ui/display";
 import { PageHeader } from "@/components/shared/PageHeader";
 
 export const metadata: Metadata = {
@@ -51,9 +51,9 @@ function FeedGroup({
             className="group flex items-center justify-between px-3 py-2.5 bg-background hover:bg-muted/30 transition-colors"
           >
             <div className="flex items-center gap-2">
-              <GreenArrow />
-              <Rss size={12} className="text-muted-foreground group-hover:text-green-500 transition-colors" />
-              <span className="text-xs font-mono font-bold group-hover:text-green-500 transition-colors">
+              <AccentMark />
+              <Rss size={12} className="text-muted-foreground group-hover:text-brand transition-colors" />
+              <span className="text-xs font-mono font-bold group-hover:text-brand transition-colors">
                 {feed.label}
               </span>
             </div>

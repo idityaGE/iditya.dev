@@ -2,7 +2,7 @@
 
 import { CodeSnippet, themes } from "@/components/ui/code-snippets";
 import { CommandBtn } from "@/components/content/command-btn";
-import React, { isValidElement } from "react";
+import React, { isValidElement, type ReactNode } from "react";
 
 interface CodeProps {
   children: React.ReactNode;
@@ -13,13 +13,11 @@ export const Code = ({ children, className }: CodeProps) => {
   let language = "typescript";
   let code = "";
 
-  const extractText = (node: React.ReactNode): string => {
+  const extractText = (node: ReactNode): string => {
     if (typeof node === "string") return node;
     if (typeof node === "number") return String(node);
     if (Array.isArray(node)) return node.map(extractText).join("");
-    //@ts-ignore
-    if (isValidElement(node) && node.props.children) {
-      //@ts-ignore
+    if (isValidElement<{ children?: ReactNode }>(node) && node.props.children) {
       return extractText(node.props.children);
     }
     return "";

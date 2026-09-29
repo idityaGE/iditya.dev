@@ -35,7 +35,7 @@ export interface PullRequestItem {
   updatedAt: string;
 }
 
-export interface PullRequestResult {
+interface PullRequestResult {
   pullRequests: PullRequestItem[];
   totalCount: number;
   error?: string;

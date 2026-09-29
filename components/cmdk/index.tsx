@@ -12,14 +12,16 @@ import {
   Moon,
   Download,
   Rss,
-  Twitter,
-  Github,
-  Linkedin,
   Copy,
   ExternalLink,
   Share2,
   Check,
 } from "lucide-react";
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  XIcon,
+} from "@/components/ui/brand-icons";
 
 import {
   CommandDialog,
@@ -32,6 +34,7 @@ import {
 } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
 import { LinkData } from "@/config/personal.config";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 interface Blog {
   slug: string;
@@ -71,11 +74,11 @@ function getActionTypeFromValue(value: string): ActionType {
 
 export function CommandMenu({ blogs = EMPTY_BLOGS, projects = EMPTY_PROJECTS }: CommandMenuProps) {
   const [open, setOpen] = React.useState(false);
-  const [copied, setCopied] = React.useState<string | null>(null);
   const [value, setValue] = React.useState("");
   const [selectedAction, setSelectedAction] = React.useState<ActionType>("navigate");
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
+  const { copy, copiedKey: copied } = useCopyToClipboard();
 
   // Map action type to display text
   const actionText = React.useMemo(() => {
@@ -180,33 +183,20 @@ export function CommandMenu({ blogs = EMPTY_BLOGS, projects = EMPTY_PROJECTS }: 
   const downloadResume = React.useCallback(() => {
     runCommand(() => {
       const link = document.createElement("a");
-      link.href = "/resume.pdf";
-      link.download = "Aditya_Resume.pdf";
+      link.href = "/aditya_resume.pdf";
+      link.download = "aditya_resume.pdf";
       link.click();
     });
   }, [runCommand]);
 
-  const copyEmail = React.useCallback(() => {
-    try {
-      const email = LinkData.mail.replace("mailto:", "").split("?")[0];
-      navigator.clipboard.writeText(email);
-      setCopied("email");
-      setTimeout(() => setCopied(null), 2000);
-    } catch {
-      // Clipboard API unavailable
-    }
-  }, []);
+  const copyEmail = React.useCallback(async () => {
+    const email = LinkData.mail.replace("mailto:", "").split("?")[0];
+    await copy(email, "email");
+  }, [copy]);
 
-  const sharePortfolio = React.useCallback(() => {
-    try {
-      const url = window.location.origin;
-      navigator.clipboard.writeText(url);
-      setCopied("portfolio");
-      setTimeout(() => setCopied(null), 2000);
-    } catch {
-      // Clipboard API unavailable
-    }
-  }, []);
+  const sharePortfolio = React.useCallback(async () => {
+    await copy(window.location.origin, "portfolio");
+  }, [copy]);
 
   const openRssFeed = React.useCallback(() => {
     runCommand(() => router.push("/rss"));
@@ -218,7 +208,7 @@ export function CommandMenu({ blogs = EMPTY_BLOGS, projects = EMPTY_PROJECTS }: 
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-green-500 transition-colors font-mono"
+        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-brand transition-colors font-mono"
         aria-label="Open command menu"
       >
         <span className="hidden sm:inline">Search</span>
@@ -314,7 +304,7 @@ export function CommandMenu({ blogs = EMPTY_BLOGS, projects = EMPTY_PROJECTS }: 
               onSelect={sharePortfolio}
             >
               {copied === "portfolio" ? (
-                <Check className="mr-2 h-4 w-4 text-green-500" />
+                <Check className="mr-2 h-4 w-4 text-brand" />
               ) : (
                 <Share2 className="mr-2 h-4 w-4" />
               )}
@@ -328,9 +318,9 @@ export function CommandMenu({ blogs = EMPTY_BLOGS, projects = EMPTY_PROJECTS }: 
           <CommandGroup heading="Social">
             <CommandItem
               value="ext:twitter"
-              onSelect={() => openExternal(LinkData.x)}
+              onSelect={() => openExternal(LinkData.x.url)}
             >
-              <Twitter className="mr-2 h-4 w-4" />
+              <XIcon className="mr-2 h-4 w-4" />
               <span>X (Twitter)</span>
               <ExternalLink className="ml-auto h-3 w-3 text-muted-foreground" />
             </CommandItem>
@@ -338,7 +328,7 @@ export function CommandMenu({ blogs = EMPTY_BLOGS, projects = EMPTY_PROJECTS }: 
               value="ext:github"
               onSelect={() => openExternal(LinkData.github)}
             >
-              <Github className="mr-2 h-4 w-4" />
+              <GitHubIcon className="mr-2 h-4 w-4" />
               <span>GitHub</span>
               <ExternalLink className="ml-auto h-3 w-3 text-muted-foreground" />
             </CommandItem>
@@ -346,7 +336,7 @@ export function CommandMenu({ blogs = EMPTY_BLOGS, projects = EMPTY_PROJECTS }: 
               value="ext:linkedin"
               onSelect={() => openExternal(LinkData.linkedin)}
             >
-              <Linkedin className="mr-2 h-4 w-4" />
+              <LinkedInIcon className="mr-2 h-4 w-4" />
               <span>LinkedIn</span>
               <ExternalLink className="ml-auto h-3 w-3 text-muted-foreground" />
             </CommandItem>
@@ -355,7 +345,7 @@ export function CommandMenu({ blogs = EMPTY_BLOGS, projects = EMPTY_PROJECTS }: 
               onSelect={copyEmail}
             >
               {copied === "email" ? (
-                <Check className="mr-2 h-4 w-4 text-green-500" />
+                <Check className="mr-2 h-4 w-4 text-brand" />
               ) : (
                 <Copy className="mr-2 h-4 w-4" />
               )}

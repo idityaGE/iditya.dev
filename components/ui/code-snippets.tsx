@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { Highlight, PrismTheme, Prism } from "prism-react-renderer";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 // Add HCL (Terraform) language definition
 // @ts-ignore
@@ -107,39 +108,11 @@ interface InlineCopyButtonProps
 }
 
 const CopyButton = ({ value, className, ...props }: InlineCopyButtonProps) => {
-  const [copied, setCopied] = useState(false);
-  const timerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-    };
-  }, []);
+  const { copy, copiedKey } = useCopyToClipboard();
+  const copied = copiedKey === "code";
 
   const onCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback
-      const textarea = document.createElement("textarea");
-      textarea.value = value;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        setCopied(true);
-      } finally {
-        document.body.removeChild(textarea);
-        if (timerRef.current) window.clearTimeout(timerRef.current);
-        timerRef.current = window.setTimeout(() => setCopied(false), 2000);
-      }
-    }
+    await copy(value, "code");
   };
 
   return (

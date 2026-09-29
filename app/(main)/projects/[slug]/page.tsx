@@ -1,9 +1,9 @@
-import { getMDXSlugs } from "@/lib/mdx";
 import { ProjectDetailCard } from "@/features/project/components/project-detail-card";
 import { ProjectData } from "@/config/project.config";
 import type { Metadata } from "next/types";
 import { siteConfig } from "@/config/site.config";
-import { BackButton } from "@/features/blog/components/back-button";
+import { LinkData } from "@/config/personal.config";
+import { BackButton } from "@/components/shared/back-button";
 import { ScrollProgress } from "@/components/ui/magicui/scroll-progress";
 import { notFound } from "next/navigation";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectFromSlug(slug);
 
-  if (!project) return {};
+  if (!project) notFound();
 
   return {
     title: `${project.title} | ${siteConfig.name} | ${siteConfig.creator.name}`,
@@ -36,8 +36,8 @@ export async function generateMetadata({
       card: "summary",
       title: `${project.title} | ${siteConfig.name}`,
       description: project.description,
-      site: `@${siteConfig.links.x.split("/").at(-1) ?? "idityage"}`,
-      creator: `@${siteConfig.links.x.split("/").at(-1) ?? "idityage"}`,
+      site: LinkData.x.handle,
+      creator: LinkData.x.handle,
       images: project.images?.[0]
         ? [{ url: project.images[0], alt: project.title }]
         : undefined,
@@ -59,6 +59,7 @@ export default async function Page({
 
   let ProjectMDX: React.ComponentType;
   try {
+    // The active project slug selects its corresponding local MDX module.
     const mod = await import(`@/content/projects/${slug}.mdx`);
     ProjectMDX = mod.default;
   } catch {
@@ -106,11 +107,8 @@ export default async function Page({
   );
 }
 
-export async function generateStaticParams() {
-  const slugs = await getMDXSlugs("projects");
-  return slugs.map((slug: string) => ({
-    slug,
-  }));
+export function generateStaticParams() {
+  return ProjectData.map(({ slug }) => ({ slug }));
 }
 
 export const dynamicParams = false;

@@ -1,24 +1,36 @@
 import { LinkData } from "@/config/personal.config";
-import { Github, Twitter, Linkedin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import {
+  GitHubIcon,
+  LeetCodeIcon,
+  LinkedInIcon,
+  XIcon,
+} from "@/components/ui/brand-icons";
 import Link from "next/link";
 
 const socialLinks = [
   {
     name: "github",
     url: LinkData.github,
-    icon: Github,
+    icon: GitHubIcon,
     handle: "idityaGE",
   },
   {
     name: "x",
-    url: LinkData.x,
-    icon: Twitter,
-    handle: "@" + LinkData.x.split("/").pop(),
+    url: LinkData.x.url,
+    icon: XIcon,
+    handle: LinkData.x.handle,
   },
   {
     name: "linkedin",
     url: LinkData.linkedin,
-    icon: Linkedin,
+    icon: LinkedInIcon,
+    handle: "idityage",
+  },
+  {
+    name: "leetcode",
+    url: LinkData.leetcode,
+    icon: LeetCodeIcon,
     handle: "idityage",
   },
   {
@@ -31,27 +43,26 @@ const socialLinks = [
 
 export function ConnectCard() {
   return (
-    <div className="grid h-full grid-cols-2 gap-px bg-border md:grid-cols-4">
-      {socialLinks.map((link) => (
+    <div className="grid h-full grid-cols-1 gap-px bg-border sm:grid-cols-2 md:grid-cols-6">
+      {socialLinks.map((link, index) => (
         <Link
           key={link.name}
           href={link.url}
           target={link.name !== "email" ? "_blank" : undefined}
           rel={link.name !== "email" ? "noopener noreferrer" : undefined}
-          className="group relative z-0 flex min-w-0 items-center gap-3 bg-background p-4 transition-[transform,box-shadow,background-color] duration-150 hover:z-10 hover:-translate-x-px hover:-translate-y-px hover:bg-muted/30 hover:shadow-[1px_1px_0_0_var(--border)] sm:p-5"
+          className={`group relative z-0 flex min-h-24 min-w-0 items-center gap-4 bg-background p-5 transition-colors hover:z-10 hover:bg-muted/60 ${
+            index < 3 ? "md:col-span-2" : "md:col-span-3"
+          }`}
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center border bg-muted/20 text-muted-foreground transition-colors group-hover:border-green-500/50 group-hover:text-green-500">
-            <link.icon size={14} />
+          <span className="flex size-10 shrink-0 items-center justify-center border bg-muted/50 text-foreground transition-colors group-hover:bg-muted">
+            <link.icon size={16} aria-hidden="true" />
           </span>
           <span className="min-w-0">
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <span className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
               {link.name}
             </span>
-            <span className="mt-0.5 flex min-w-0 items-center gap-1.5">
-              <span className="font-mono text-xs text-green-500">→</span>
-              <span className="truncate font-mono text-xs text-foreground transition-colors group-hover:text-green-500">
-                {link.handle}
-              </span>
+            <span className="mt-1.5 block truncate text-sm font-medium text-foreground">
+              {link.handle}
             </span>
           </span>
         </Link>

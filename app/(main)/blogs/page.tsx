@@ -1,4 +1,4 @@
-import { getAllBlogPostsMeta } from "@/lib/mdx";
+import { getAllPublishedBlogPosts } from "@/features/blog/posts";
 import { PageHeader } from "@/components/shared/PageHeader";
 import {
   Tooltip,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const Blogs = async () => {
-  const posts = await getAllBlogPostsMeta();
+  const posts = await getAllPublishedBlogPosts();
 
   // Extract unique tags across all posts, sorted alphabetically
   const allTags = Array.from(
@@ -26,13 +26,13 @@ const Blogs = async () => {
   ).sort();
 
   return (
-    <div className="mt-10">
+    <div>
       <PageHeader
         title="Blogs"
         subtitle={`(${posts.length} posts)`}
         actions={
           <Tooltip delayDuration={200}>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Link
                 href="/blogs/rss.xml"
                 target="_blank"
@@ -50,10 +50,9 @@ const Blogs = async () => {
         }
       />
 
-      {/* Description Block */}
-      <div className="border-b bg-background p-3 mb-4">
-        <SectionLabel className="mb-1.5">Overview</SectionLabel>
-        <p className="text-xs font-mono text-muted-foreground leading-relaxed">
+      <div className="mb-6 border-b bg-background px-6 py-7 sm:px-8">
+        <SectionLabel className="mb-2.5">Overview</SectionLabel>
+        <p className="max-w-xl text-sm leading-7 text-muted-foreground">
           I like to write when I get stuck into some problem or learn something
           new which might help others. Here you'll find my thoughts, solutions,
           and discoveries from my coding journey.

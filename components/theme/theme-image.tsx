@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import { cn, getImageSrc, BLUR_DATA_URL } from "@/lib/utils";
 

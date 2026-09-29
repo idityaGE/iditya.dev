@@ -6,12 +6,10 @@ import { BlogCard } from "@/features/blog/components/blog-card";
 import { Kbd } from "@/components/ui/kbd";
 import { SectionLabel,
 Tag, } from "@/components/ui/display";
-import type { BlogPostMeta } from "@/types";
-
-type BlogPostMetaWithSlug = BlogPostMeta & { slug: string };
+import type { BlogPostSummary } from "@/features/blog/posts";
 
 interface BlogSearchViewProps {
-  posts: BlogPostMetaWithSlug[];
+  posts: BlogPostSummary[];
   allTags: string[];
 }
 
@@ -108,8 +106,8 @@ export function BlogSearchView({ posts, allTags }: BlogSearchViewProps) {
   return (
     <div>
       {/* Search & Filters */}
-      <div className="border-b bg-background p-3 mb-4">
-        <SectionLabel className="mb-2">Search</SectionLabel>
+      <div className="mb-6 border-b bg-background px-6 py-7 sm:px-8">
+        <SectionLabel className="mb-2.5">Search</SectionLabel>
         <div className="relative">
           <input
             ref={inputRef}
@@ -119,14 +117,14 @@ export function BlogSearchView({ posts, allTags }: BlogSearchViewProps) {
             placeholder="search posts..."
             aria-label="Search blog posts"
             role="searchbox"
-            className="w-full bg-muted/50 border text-xs font-mono text-foreground placeholder:text-muted-foreground pl-3 pr-12 py-2 focus:outline-none focus:border-green-500/50 focus:ring-1 focus:ring-green-500/20 transition-colors"
+            className="w-full border bg-muted/50 py-2.5 pl-3 pr-12 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-foreground/40 focus:outline-none focus:ring-1 focus:ring-foreground/15"
           />
           <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
             <Kbd className="text-[10px]">/</Kbd>
           </div>
         </div>
         <div
-          className="flex items-center gap-1.5 mt-2 overflow-x-auto scrollbar-none"
+          className="scrollbar-none mt-3 flex items-center gap-2 overflow-x-auto pb-0.5"
           role="group"
           aria-label="Filter by tags"
         >
@@ -139,8 +137,8 @@ export function BlogSearchView({ posts, allTags }: BlogSearchViewProps) {
               size="sm"
               className={
                 !hasActiveFilters
-                  ? "bg-green-500/10 border-green-500/30 text-green-500 cursor-pointer"
-                  : "cursor-pointer hover:text-foreground hover:border-foreground/30"
+                  ? "cursor-pointer border-foreground bg-foreground text-background"
+                  : "cursor-pointer hover:border-foreground/30 hover:text-foreground"
               }
             >
               all
@@ -159,8 +157,8 @@ export function BlogSearchView({ posts, allTags }: BlogSearchViewProps) {
                   size="sm"
                   className={
                     isActive
-                      ? "bg-green-500/10 border-green-500/30 text-green-500 cursor-pointer"
-                      : "cursor-pointer hover:text-foreground hover:border-foreground/30"
+                      ? "cursor-pointer border-foreground bg-foreground text-background"
+                      : "cursor-pointer hover:border-foreground/30 hover:text-foreground"
                   }
                 >
                   {tag}
@@ -174,32 +172,30 @@ export function BlogSearchView({ posts, allTags }: BlogSearchViewProps) {
       {/* Results */}
       <div aria-live="polite" aria-atomic="false">
         {filteredPosts.length === 0 ? (
-          <div className="bg-background p-6 text-center border-b">
-            <p className="text-xs font-mono text-muted-foreground">
+          <div className="border-b bg-background p-6 text-center">
+            <p className="text-xs text-muted-foreground">
               No matching posts found.
             </p>
             {hasActiveFilters && (
               <button
                 onClick={clearFilters}
-                className="text-xs font-mono text-green-500 mt-2 hover:underline underline-offset-4"
+                className="mt-2 text-xs text-foreground underline underline-offset-4"
               >
-                → clear filters
+                clear filters
               </button>
             )}
           </div>
         ) : (
-          <div className="flex flex-col gap-px">
+          <div className="flex flex-col gap-4 px-6 sm:px-8">
             {filteredPosts.map((post) => (
-              <div key={post.slug} className="bg-background mb-4 px-2">
-                <BlogCard blog={post} />
-              </div>
+              <BlogCard key={post.slug} blog={post} />
             ))}
           </div>
         )}
       </div>
 
-      <div className="border-b bg-background px-3 py-2">
-        <span className="text-xs font-mono text-muted-foreground">
+      <div className="mt-8 border-y bg-background px-6 py-4 sm:px-8">
+        <span className="text-xs text-muted-foreground">
           {filteredPosts.length} of {posts.length} posts
         </span>
       </div>

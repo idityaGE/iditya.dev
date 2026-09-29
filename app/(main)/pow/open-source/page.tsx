@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Github, GitPullRequest } from "lucide-react";
-import { BackButton } from "@/features/blog/components/back-button";
+import { ChevronRight, GitPullRequest } from "lucide-react";
+import { GitHubIcon } from "@/components/ui/brand-icons";
+import { BackButton } from "@/components/shared/back-button";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { SectionLabel } from "@/components/ui/display";
 import { GITHUB_USERNAME } from "@/config/personal.config";
@@ -49,7 +50,7 @@ const OpenSourcePage = async () => {
             className="text-muted-foreground hover:text-foreground transition-colors"
             aria-label="View pull requests on GitHub"
           >
-            <Github size={14} aria-hidden="true" />
+            <GitHubIcon size={14} aria-hidden="true" />
           </Link>
         }
       />
@@ -105,7 +106,7 @@ const PullRequestRepoGroup = ({ group }: { group: PullRequestGroup }) => {
               className="shrink-0 text-muted-foreground transition-transform group-open/repo:rotate-90"
               aria-hidden="true"
             />
-            <Github
+            <GitHubIcon
               size={13}
               className="shrink-0 text-muted-foreground"
               aria-hidden="true"

@@ -4,10 +4,10 @@ import { BorderContainer } from "@/components/layout/border-container";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="px-3">
+    <div className="px-3 pb-4 sm:px-6 sm:pb-8">
       <BorderContainer>
-        <div className="flex flex-col min-h-screen max-w-3xl items-start mx-auto">
-          <div className="flex-grow mt-12 w-full">{children}</div>
+        <div className="mx-auto flex min-h-screen max-w-3xl flex-col items-start">
+          <main className="w-full flex-grow">{children}</main>
           <Footer />
         </div>
       </BorderContainer>

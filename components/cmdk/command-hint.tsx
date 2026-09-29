@@ -61,16 +61,15 @@ export function CommandHint() {
   if (!show) return null;
 
   return (
-    <div className="fixed top-10 left-1/2 -translate-x-1/2 w-full max-w-3xl z-40 pointer-events-none px-3">
+    <div className="pointer-events-none fixed inset-x-3 top-12 z-40 mx-auto max-w-3xl">
       <div
-        className={`border-x border-b bg-background px-3 py-1.5 flex items-center justify-between pointer-events-auto transition-all duration-300 ${
+        className={`pointer-events-auto flex items-center justify-between border bg-background px-3 py-1.5 shadow-sm transition-all duration-300 ${
           exiting
             ? "opacity-0 -translate-y-1"
             : "opacity-100 translate-y-0"
         }`}
       >
-        <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
-          <span className="text-green-500">→</span>
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <span>press</span>
           <Kbd className="text-xs">⌘ K</Kbd>
           <span>to navigate, search, and more</span>

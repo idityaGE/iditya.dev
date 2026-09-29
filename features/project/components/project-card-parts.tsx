@@ -1,16 +1,16 @@
-import { ExternalLink, Github } from "lucide-react";
+import type { Project } from "@/config/project.config";
+import { ExternalLink } from "lucide-react";
+import { GitHubIcon } from "@/components/ui/brand-icons";
 import React from "react";
 import { Tag } from "@/components/ui/display";
 
 const BUTTON_CLASSES =
-  "inline-flex items-center px-3 py-1.5 border hover:text-green-500 text-sm font-medium font-mono transition-colors";
+  "inline-flex items-center border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted";
 
-interface ProjectButtonsProps {
-  githubLink?: string;
-  liveLink?: string;
-  title: string;
-  slug?: string;
-}
+type ProjectButtonsProps = Pick<
+  Project,
+  "githubLink" | "liveLink" | "title" | "slug"
+>;
 
 export const ProjectButtons: React.FC<ProjectButtonsProps> = ({
   githubLink,
@@ -30,7 +30,7 @@ export const ProjectButtons: React.FC<ProjectButtonsProps> = ({
         aria-label={`GitHub repository for ${title}`}
         className={BUTTON_CLASSES}
       >
-        <Github className="mr-1.5 h-3.5 w-3.5" />
+        <GitHubIcon className="mr-1.5 h-3.5 w-3.5" />
         GitHub
       </a>
     )}
@@ -50,16 +50,14 @@ export const ProjectButtons: React.FC<ProjectButtonsProps> = ({
 );
 
 interface TechStackListProps {
-  techStack: string[];
+  techStack: Project["techStack"];
   maxVisible?: number;
-  showAll?: boolean;
-  slug?: string;
+  slug: Project["slug"];
 }
 
 export const TechStackList: React.FC<TechStackListProps> = ({
   techStack,
   maxVisible = 7,
-  showAll = false,
   slug,
 }) => {
   if (!techStack || techStack.length === 0) return null;
@@ -70,14 +68,12 @@ export const TechStackList: React.FC<TechStackListProps> = ({
         className="flex items-start gap-1 flex-wrap"
         style={slug ? ({ viewTransitionName: `project-tags-${slug}` } as React.CSSProperties) : undefined}
       >
-        {techStack.map((tag, index) =>
-          showAll || index < maxVisible ? (
-            <Tag key={tag} className="cursor-default">
-              {tag}
-            </Tag>
-          ) : null,
-        )}
-        {!showAll && techStack.length > maxVisible && (
+        {techStack.slice(0, maxVisible).map((tag) => (
+          <Tag key={tag} className="cursor-default">
+            {tag}
+          </Tag>
+        ))}
+        {techStack.length > maxVisible && (
           <Tag className="cursor-default">+{techStack.length - maxVisible}</Tag>
         )}
       </div>

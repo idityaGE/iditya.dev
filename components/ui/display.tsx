@@ -13,7 +13,7 @@ export function SectionLabel({
   return (
     <div
       className={cn(
-        "text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider",
+        "text-[11px] font-medium uppercase tracking-wider text-muted-foreground",
         className,
       )}
     >
@@ -23,25 +23,22 @@ export function SectionLabel({
 }
 
 /**
- * Green arrow accent marker used as list bullets and link indicators.
- * The signature green "→" that appears throughout the design.
+ * Compact brand marker used for bullets and short labels.
  */
-export function GreenArrow({ className }: { className?: string }) {
+export function AccentMark({ className }: { className?: string }) {
   return (
     <span
+      aria-hidden="true"
       className={cn(
-        "text-green-500 text-xs font-mono flex-shrink-0",
+        "inline-block size-1.5 shrink-0 bg-brand",
         className,
       )}
-    >
-      →
-    </span>
+    />
   );
 }
 
 /**
  * Tag/badge chip for tech stack, categories, and labels.
- * Zero border radius, monospace, muted background.
  *
  * @param size - "xs" (8px, compact padding), "sm" (9px), "md" (10px, default)
  */
@@ -63,7 +60,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        "font-mono bg-muted border text-muted-foreground",
+        "border bg-muted font-sans text-muted-foreground",
         sizeClasses,
         className,
       )}
@@ -75,7 +72,7 @@ export function Tag({
 
 
 /**
- * Pulsing green availability indicator dot.
+ * Pulsing brand-color availability indicator dot.
  *
  * @param ping - true uses double-element ping animation (larger visual),
  *               false uses simple pulse (compact)
@@ -90,15 +87,15 @@ export function AvailabilityDot({
   if (ping) {
     return (
       <span className={cn("relative flex h-1.5 w-1.5", className)}>
-        <span className="animate-ping absolute inline-flex h-full w-full bg-green-500 opacity-75" />
-        <span className="relative inline-flex h-1.5 w-1.5 bg-green-500" />
+        <span className="animate-ping absolute inline-flex h-full w-full bg-brand opacity-75" />
+        <span className="relative inline-flex h-1.5 w-1.5 bg-brand" />
       </span>
     );
   }
   return (
     <span
       className={cn(
-        "inline-block w-1.5 h-1.5 bg-green-500 animate-pulse",
+        "inline-block w-1.5 h-1.5 bg-brand animate-pulse",
         className,
       )}
     />

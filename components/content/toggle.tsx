@@ -29,7 +29,7 @@ export function Toggle({
       >
         <ChevronRight
           className={cn(
-            "h-3.5 w-3.5 text-green-500 shrink-0 transition-transform duration-200",
+            "h-3.5 w-3.5 text-brand shrink-0 transition-transform duration-200",
             isOpen && "rotate-90"
           )}
         />

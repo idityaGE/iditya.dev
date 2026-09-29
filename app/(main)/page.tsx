@@ -1,6 +1,6 @@
 import { Bento } from "@/features/home/components/bento";
 import { Hero } from "@/features/home/components/hero";
-import { ExperienceSection } from "@/features/home/components/experience-card";
+import { ExperienceSection } from "@/features/home/components/experience-section";
 import { OpenSourceContributions } from "@/features/home/components/open-source-contributions";
 import type { Metadata } from "next";
 
@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 
 const Home = () => {
   return (
-    <main className="font-mono">
+    <div>
       <Hero />
       <Bento />
       <ExperienceSection />
       <OpenSourceContributions />
-    </main>
+    </div>
   );
 };
 

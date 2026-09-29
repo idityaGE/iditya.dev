@@ -1,13 +1,14 @@
 import type { NextConfig } from "next";
-import createMDX from '@next/mdx';
-import rehypeHighlight from 'rehype-highlight'
-import remarkGfm from 'remark-gfm'
-import remarkFrontmatter from 'remark-frontmatter'
-import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
-import { remarkMdxToc } from "remark-mdx-toc";
+import path from "node:path";
+import createMDX from "@next/mdx";
+
+const remarkMdxTocPlugin = path.join(
+  process.cwd(),
+  "lib/remark-mdx-toc.mjs",
+);
 
 const nextConfig: NextConfig = {
-  pageExtensions: ['mdx', 'tsx', 'ts'],
+  pageExtensions: ["mdx", "tsx", "ts"],
   reactCompiler: true,
   images: {
     dangerouslyAllowLocalIP: true,
@@ -17,21 +18,18 @@ const nextConfig: NextConfig = {
         hostname: "*",
       },
     ],
-  }
+  },
 };
 
 const withMDX = createMDX({
   options: {
     remarkPlugins: [
-      remarkGfm,
-      remarkFrontmatter,
-      [remarkMdxFrontmatter, { name: "metadata" }],
-      //@ts-ignore
-      [remarkMdxToc, { name: "toc" }]
+      "remark-gfm",
+      "remark-frontmatter",
+      ["remark-mdx-frontmatter", { name: "metadata" }],
+      [remarkMdxTocPlugin, { name: "toc" }],
     ],
-    rehypePlugins: [
-      rehypeHighlight,
-    ],
+    rehypePlugins: ["rehype-highlight"],
   },
 });
 

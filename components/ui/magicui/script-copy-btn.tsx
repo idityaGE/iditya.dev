@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { Check, Copy } from "lucide-react";
 import { useTheme } from "next-themes";
 import { HTMLAttributes, useEffect, useState } from "react";
@@ -25,10 +26,11 @@ export function ScriptCopyBtn({
 }: ScriptCopyBtnProps) {
   const packageManagers = Object.keys(commandMap);
   const [packageManager, setPackageManager] = useState(packageManagers[0]);
-  const [copied, setCopied] = useState(false);
   const [highlightedCode, setHighlightedCode] = useState("");
   const { theme } = useTheme();
   const command = commandMap[packageManager];
+  const { copy, copiedKey } = useCopyToClipboard();
+  const copied = copiedKey === "script";
   const showPackageManagers = packageManagers.length > 1;
 
   useEffect(() => {
@@ -53,14 +55,8 @@ export function ScriptCopyBtn({
     loadHighlightedCode();
   }, [command, theme, codeLanguage, lightTheme, darkTheme]);
 
-  const copyToClipboard = () => {
-    try {
-      navigator.clipboard.writeText(command);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard API unavailable
-    }
+  const copyToClipboard = async () => {
+    await copy(command, "script");
   };
 
   return (
@@ -81,7 +77,7 @@ export function ScriptCopyBtn({
                 className={cn(
                   "px-2 py-0.5 text-xs font-mono transition-colors",
                   packageManager === pm
-                    ? "text-green-500 bg-background/50"
+                    ? "text-brand bg-background/50"
                     : "text-muted-foreground hover:text-foreground"
                 )}
                 onClick={() => setPackageManager(pm)}
@@ -122,7 +118,7 @@ export function ScriptCopyBtn({
                 }`}
             />
             <Check
-              className={`absolute inset-0 m-auto h-3.5 w-3.5 text-green-500 transition-all duration-300 ${copied ? "scale-100" : "scale-0"
+              className={`absolute inset-0 m-auto h-3.5 w-3.5 text-brand transition-all duration-300 ${copied ? "scale-100" : "scale-0"
                 }`}
             />
           </Button>

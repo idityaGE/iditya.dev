@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GreenArrow } from "@/components/ui/display";
+import { AccentMark } from "@/components/ui/display";
 
 const NotFound = () => {
   return (
@@ -16,7 +16,7 @@ const NotFound = () => {
             The requested page does not exist.
           </p>
           <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-            <GreenArrow />
+            <AccentMark />
             <span>
               the page you requested does not exist.
             </span>
@@ -27,7 +27,7 @@ const NotFound = () => {
         <div className="border-t px-3 py-2 bg-muted/20">
           <Link
             href="/"
-            className="text-xs font-mono text-muted-foreground hover:text-green-500 transition-colors"
+            className="text-xs font-mono text-muted-foreground hover:text-brand transition-colors"
           >
             Return home
           </Link>

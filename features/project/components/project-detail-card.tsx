@@ -1,8 +1,10 @@
-import type { ProjectCardProps } from "@/types";
+import type { Project } from "@/config/project.config";
 import Image from "next/image";
-import { ProjectButtons, TechStackList } from "../utils/project-card-utils";
-import { GreenArrow,
-SectionLabel, } from "@/components/ui/display";
+import { ProjectButtons, TechStackList } from "./project-card-parts";
+import {
+  AccentMark,
+  SectionLabel,
+} from "@/components/ui/display";
 import { BLUR_DATA_URL } from "@/lib/utils";
 
 /**
@@ -17,7 +19,7 @@ const ProjectDetailCard = ({
   githubLink,
   techStack,
   slug,
-}: ProjectCardProps) => {
+}: Project) => {
   return (
     <div className="relative flex flex-col overflow-hidden bg-background border-y">
 
@@ -29,7 +31,7 @@ const ProjectDetailCard = ({
             <SectionLabel className="mb-1">Overview</SectionLabel>
             <div>
               <div className="flex items-start gap-2 mb-1">
-                <GreenArrow />
+                <AccentMark className="mt-1" />
                 <h2
                   className="text-sm font-mono font-bold line-clamp-1"
                   style={{ viewTransitionName: `project-title-${slug}` } as React.CSSProperties}

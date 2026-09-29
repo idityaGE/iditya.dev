@@ -33,20 +33,19 @@ const TableOfContentsItem = memo(function TableOfContentsItem({
 
   const linkClassName = useMemo(() => cn(
     "block transition-colors py-0.5 text-xs leading-4 font-mono",
-    "truncate max-w-[200px] hover:text-green-500",
+    "truncate max-w-[200px] hover:text-brand",
     isActive
-      ? "text-green-500"
+      ? "text-brand"
       : "text-muted-foreground",
     DEPTH_STYLES[item.depth as keyof typeof DEPTH_STYLES] || ""
   ), [isActive, item.depth]);
 
   return (
-    <li>
-      <div className="flex items-center gap-1">
-        <span className={cn(
-          "text-xs transition-colors",
-          isActive ? "text-green-500" : "text-transparent"
-        )}>→</span>
+    <li className={cn(
+      "border-l-2",
+      isActive ? "border-brand" : "border-transparent",
+    )}>
+      <div className="pl-2">
         <Link
           href={`#${id}`}
           className={linkClassName}

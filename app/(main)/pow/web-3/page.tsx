@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Github } from "lucide-react";
-import { BackButton } from "@/features/blog/components/back-button";
+import { GitHubIcon } from "@/components/ui/brand-icons";
+import { BackButton } from "@/components/shared/back-button";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { GreenArrow,
-SectionLabel,
-Tag, } from "@/components/ui/display";
+import {
+  AccentMark,
+  SectionLabel,
+  Tag,
+} from "@/components/ui/display";
 
 export const metadata: Metadata = {
   title: "Web3 Proof of Work",
@@ -112,10 +114,10 @@ const PoWCard = ({ item }: { item: PoWItem }) => {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2 min-w-0">
-          <GreenArrow className="mt-0.5" />
+          <AccentMark className="mt-1" />
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xs font-mono font-bold group-hover:text-green-500 transition-colors">
+              <h2 className="text-xs font-mono font-bold group-hover:text-brand transition-colors">
                 {item.title}
               </h2>
               <Tag size="sm">{item.tag}</Tag>
@@ -125,7 +127,7 @@ const PoWCard = ({ item }: { item: PoWItem }) => {
             </p>
           </div>
         </div>
-        <Github size={14} className="text-muted-foreground group-hover:text-foreground transition-colors flex-shrink-0 mt-0.5" />
+        <GitHubIcon size={14} className="text-muted-foreground group-hover:text-foreground transition-colors flex-shrink-0 mt-0.5" />
       </div>
     </Link>
   );

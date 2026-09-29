@@ -1,4 +1,4 @@
-import { getNotionPage } from "@/server/notion-to-mdx";
+import { getNotionPage } from "@/server/notion";
 import { MDXRemote } from 'next-mdx-remote-client/rsc'
 import type { MDXRemoteOptions } from "next-mdx-remote-client/rsc";
 import type { MDXComponents } from "mdx/types";
@@ -15,13 +15,12 @@ export const metadata: Metadata = {
   description: "My personal to-do list synced from Notion",
 };
 
-export const revalidate = 300; // revalidate every 5 minutes
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 // Define MDX components directly to avoid calling hook-named function at module level
 const todoComponents: MDXComponents = {
   ul: ({ children }) => <ul className="list-none pl-4 space-y-1">{children}</ul>,
-  li: ({ children }) => <li className="text-xs font-mono flex items-start gap-2"><span className="text-green-500 flex-shrink-0">-&gt;</span><span>{children}</span></li>,
+  li: ({ children }) => <li className="text-xs font-mono flex items-start gap-2"><span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 bg-brand" /><span>{children}</span></li>,
   p: ({ children }) => <p className="mb-3 text-xs font-mono text-muted-foreground">{children}</p>
 };
 

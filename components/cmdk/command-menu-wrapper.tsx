@@ -1,9 +1,9 @@
 import { CommandMenu } from "@/components/cmdk";
-import { getAllBlogPostsMeta } from "@/lib/mdx";
+import { getAllPublishedBlogPosts } from "@/features/blog/posts";
 import { ProjectData } from "@/config/project.config";
 
 export async function CommandMenuWrapper() {
-  const blogPosts = await getAllBlogPostsMeta();
+  const blogPosts = await getAllPublishedBlogPosts();
 
   const blogs = blogPosts.map((post) => ({
     slug: post.slug,

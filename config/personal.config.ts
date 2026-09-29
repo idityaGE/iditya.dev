@@ -1,51 +1,25 @@
-import type { ExperienceItemProps } from "@/types";
+export interface Experience {
+  company: string;
+  position: string;
+  type: "Job" | "Internship" | "Education";
+  location: string;
+  startDate: string;
+  endDate: string;
+  description: string[];
+  techStack: string[];
+  logo?: string;
+  companyUrl?: string;
+}
 
 export const PersonalData = {
   name: "Aditya",
-  nickname: "Adii",
-  logo: "",
-  description: [
-    "Just someone who loves coding, Linux, and breaking stuff to learn.",
-    "Exploring tech, devops, web3, and enjoying the chaos.",
-    "(you know what I'm talking about!)",
-  ],
   title: "Student / Coder",
   avatar:
     "https://i.pinimg.com/736x/35/2b/03/352b03faa5630e37e1efbb9798b633e1.jpg",
-  favicon: "./favicon.ico",
-  age: 20,
-  about: [
-    "Hello! I'm a passionate developer with a keen interest in creating elegant and efficient solutions. With a strong foundation in computer science and years of hands-on experience, I specialize in full-stack development, focusing on modern web technologies.",
-    "When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing my knowledge through blog posts and community meetups. I'm always excited about new challenges and opportunities to grow both personally and professionally.",
-  ],
-  address: {
-    city: "Ajmer",
-    state: "Rajasthan",
-    country: "India",
-    pincode: "305817",
-    longitude: 75.377394,
-    latitude: 26.612028,
-  },
 };
 
-const EducationData = [
-  {
-    year: "2023 - 2027",
-    title: "Bachelor's Degree in Computer Science & Engineering",
-    institution: "Central University of Rajasthan",
-    location: "Ajmer, Rajasthan",
-    link: "https://www.curaj.ac.in/",
-  },
-  {
-    year: "2018 - 2022",
-    title: "High School & Intermediate",
-    institution: "Chandra Public School",
-    location: "Mau, Uttar Pradesh",
-    link: "https://cpsmau.com",
-  },
-];
 
-export const ExperienceData: ExperienceItemProps[] = [
+export const ExperienceData: Experience[] = [
   {
     company: "Hooman Digital",
     position: "Software Engineer Intern",
@@ -78,85 +52,16 @@ export const ExperienceData: ExperienceItemProps[] = [
 ];
 
 export const LinkData = {
-  instagram: {
-    username: "idity_dx",
-    link: "https://www.instagram.com/idity_dx/",
+  x: {
+    url: "https://x.com/idityage",
+    handle: "@idityage",
   },
-  x: "https://x.com/idityage",
   github: "https://github.com/idityaGE",
   linkedin: "https://www.linkedin.com/in/idityage/",
+  leetcode: "https://leetcode.com/u/idityage/",
   gmail: "idityage@gmail.com",
   mail: "mailto:idityage@gmail.com?subject=Hello%20!",
 };
 
 export const GITHUB_USERNAME = "idityaGE";
 export const BASE_URL = "https://iditya.dev";
-
-const skillList = {
-  Librarys: [
-    "React",
-    "Next.js",
-    "Expo",
-    "TailwindCSS",
-    "SCSS",
-    "ShadCN UI",
-    "Redux",
-    "Recoil",
-    "TanStack Query",
-    "Turborepo",
-    "Motion",
-    "Three.js",
-    "ESLint",
-    "Vitest",
-    "Jest",
-    "Cypress",
-    "Socket.io",
-    "Hugging Face 🤗",
-    "LangChain 🔗",
-    "Crew AI",
-  ],
-  "Javascript runtime": [
-    "Node.js",
-    "Bun",
-    "Deno",
-    "Edge runtime (Vercel)",
-    "CF Worker",
-  ],
-  Backend: [
-    "Hono js",
-    "Express",
-    "GraphQL",
-    "Go",
-    "Appwrite",
-    "Supabase",
-    "Swagger",
-    "websocket",
-    "WebRTC",
-  ],
-  Database: [
-    "PostgreSQL",
-    "MongoDB",
-    "MySQL",
-    "SQLite",
-    "Redis",
-    "ChromaDB",
-    "Pinecone",
-  ],
-  "Web 3": ["Web3.js", "@solana/web3.js", "Solana", "Ethereum", "Solidity"],
-  ORM: ["Prisma", "Mongoose", "Drizzle"],
-  DevOps: [
-    "AWS",
-    "GCP",
-    "Docker",
-    "Kubernetes",
-    "Vercel",
-    "Cloudflare",
-    "Netlify",
-    "GitHub Actions",
-    "GitLab CI/CD",
-    "Nginx",
-    "Apache Kafka",
-  ],
-  Tools: ["Git", "GitHub", "Visual Studio Code", "Linux", "Bash"],
-  Languages: ["TypeScript", "Go", "C", "C++", "Java", "Rust", "Python"],
-};

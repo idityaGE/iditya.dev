@@ -1,63 +1,54 @@
-import type { MetadataRoute } from 'next'
-import { getMDXSlugs } from '@/lib/mdx'
-import { BASE_URL } from '@/config/personal.config'
+import type { MetadataRoute } from "next";
+import { BASE_URL } from "@/config/personal.config";
+import { ProjectData } from "@/config/project.config";
+import { getAllPublishedBlogPosts } from "@/features/blog/posts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${BASE_URL}`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly' as const,
+      url: BASE_URL,
+      changeFrequency: "yearly",
       priority: 1,
     },
     {
       url: `${BASE_URL}/projects`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: "weekly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/blogs`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: "weekly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/pow`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      changeFrequency: "monthly",
       priority: 0.4,
     },
     {
       url: `${BASE_URL}/pow/open-source`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
+      changeFrequency: "daily",
       priority: 0.4,
     },
     {
       url: `${BASE_URL}/todo`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
+      changeFrequency: "daily",
       priority: 0.3,
     },
-  ]
+  ];
 
-  const [blogs, projects] = await Promise.all([getMDXSlugs("blogs"), getMDXSlugs("projects")])
+  const blogs = await getAllPublishedBlogPosts();
+  const blogRoutes: MetadataRoute.Sitemap = blogs.map((blog) => ({
+    url: `${BASE_URL}/blogs/${blog.slug}`,
+    lastModified: new Date(blog.date),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+  const projectRoutes: MetadataRoute.Sitemap = ProjectData.map((project) => ({
+    url: `${BASE_URL}/projects/${project.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
 
-  const dynamicRoutes = [
-    ...blogs.map(slug => ({
-      url: `${BASE_URL}/blogs/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
-    ...projects.map(slug => ({
-      url: `${BASE_URL}/projects/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    }))
-  ]
-
-  return [...staticRoutes, ...dynamicRoutes]
+  return [...staticRoutes, ...blogRoutes, ...projectRoutes];
 }

@@ -1,17 +1,23 @@
-import { getMDXSlugs } from "@/lib/mdx";
+import {
+  blogDateLongFormatter,
+  getAllPublishedBlogPosts,
+  loadBlogPost,
+} from "@/features/blog/posts";
 import { notFound } from "next/navigation";
 import { TableOfContents } from "@/components/content/toc";
-import { BackButton } from "@/features/blog/components/back-button";
+import { BackButton } from "@/components/shared/back-button";
 import type { Metadata } from "next/types";
 import { siteConfig } from "@/config/site.config";
+import { LinkData } from "@/config/personal.config";
 import { ScrollProgress } from "@/components/ui/magicui/scroll-progress";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { ThemeImage } from "@/components/theme/theme-image";
 import { Calendar, User } from "lucide-react";
-import { GreenArrow,
-SectionLabel,
-Tag, } from "@/components/ui/display";
-import { BASE_URL } from "@/config/personal.config";
+import {
+  AccentMark,
+  SectionLabel,
+  Tag,
+} from "@/components/ui/display";
 
 export async function generateMetadata({
   params,
@@ -19,14 +25,16 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { metadata } = await import(`@/content/blogs/${slug}.mdx`);
+  const post = await loadBlogPost(slug);
 
-  if (!metadata) return {};
+  if (!post) notFound();
+
+  const { metadata } = post;
 
   return {
     title: `${metadata.title} | ${siteConfig.name} | ${siteConfig.creator.name}`,
-    description: metadata.excerpt || metadata.description,
-    keywords: [...(metadata.tags || []), ...siteConfig.keywords],
+    description: metadata.excerpt,
+    keywords: [...metadata.tags, ...siteConfig.keywords],
     authors: [
       {
         name: metadata.author || siteConfig.creator.name,
@@ -34,10 +42,10 @@ export async function generateMetadata({
       },
     ],
     creator: metadata.author || siteConfig.creator.name,
-    icons: metadata.favicon || siteConfig.favicon,
+    ...(metadata.favicon ? { icons: metadata.favicon } : {}),
     openGraph: {
       title: `${metadata.title} | ${siteConfig.name} | ${siteConfig.creator.name}`,
-      description: metadata.excerpt || metadata.description,
+      description: metadata.excerpt,
       type: "article",
       publishedTime: metadata.date,
       authors: [metadata.author || siteConfig.creator.name],
@@ -54,13 +62,14 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: `${metadata.title} | ${siteConfig.name}`,
-      description: metadata.excerpt || metadata.description,
-      site: `${BASE_URL}/blogs/${slug}`,
+      description: metadata.excerpt,
+      site: LinkData.x.handle,
+      creator: LinkData.x.handle,
       images: [
         {
           url: metadata.darkImage || siteConfig.ogImage,
-          width: 1800,
-          height: 1000,
+          width: 1200,
+          height: 630,
           alt: metadata.title,
         },
       ],
@@ -75,17 +84,10 @@ export default async function Page({
 }) {
   const { slug } = await params;
 
-  let Post: React.ComponentType;
-  let metadata: Record<string, any>;
-  let toc: any;
-  try {
-    const mod = await import(`@/content/blogs/${slug}.mdx`);
-    Post = mod.default;
-    metadata = mod.metadata;
-    toc = mod.toc;
-  } catch {
-    notFound();
-  }
+  const post = await loadBlogPost(slug);
+  if (!post) notFound();
+
+  const { default: Post, metadata, toc } = post;
 
   return (
     <div className="flex flex-col mt-10">
@@ -127,11 +129,7 @@ export default async function Page({
           <div className="flex items-center gap-1.5">
             <Calendar size={12} className="text-muted-foreground" />
             <span className="text-muted-foreground">
-              {new Date(metadata.date).toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-              })}
+              {blogDateLongFormatter.format(new Date(metadata.date))}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -144,7 +142,7 @@ export default async function Page({
       {/* Title Block */}
       <div className="border-b bg-background p-3">
         <div className="flex items-start gap-2">
-          <GreenArrow className="text-sm" />
+          <AccentMark className="mt-2" />
           <h1
             className="text-xl font-mono font-bold leading-tight wrap-break-word min-w-0"
             style={
@@ -213,10 +211,8 @@ export default async function Page({
 }
 
 export async function generateStaticParams() {
-  const slugs = await getMDXSlugs("blogs");
-  return slugs.map((slug: string) => ({
-    slug,
-  }));
+  const posts = await getAllPublishedBlogPosts();
+  return posts.map(({ slug }) => ({ slug }));
 }
 
 export const dynamicParams = false;

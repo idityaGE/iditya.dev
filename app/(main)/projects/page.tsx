@@ -4,13 +4,8 @@ import { LinkData } from "@/config/personal.config";
 import { Mail, AlertTriangle, Rss } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/shared/PageHeader";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import type { Metadata } from "next";
-import { GreenArrow, SectionLabel } from "@/components/ui/display";
+import { AccentMark, SectionLabel } from "@/components/ui/display";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -18,110 +13,85 @@ export const metadata: Metadata = {
     "Explore my portfolio of side projects - web applications, tools, and open source contributions",
 };
 
-const getTwitterUsername = (url: string): string => {
-  return url.split("/").pop() || "";
-};
 
 const Projects = () => {
-  const twitterUsername = getTwitterUsername(LinkData.x);
 
   return (
-    <div className="mt-10">
+    <div>
       <PageHeader
         title="Projects"
         subtitle={`(${ProjectData.length} repos)`}
         actions={
-          <Tooltip delayDuration={200}>
-            <TooltipTrigger>
-              <Link
-                href="/projects/rss.xml"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                aria-label="Subscribe to projects RSS feed"
-              >
-                <Rss size={14} aria-hidden="true" />
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p className="text-xs font-mono">Subscribe via RSS</p>
-            </TooltipContent>
-          </Tooltip>
+          <Link
+            href="/projects/rss.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Subscribe via RSS"
+            className="text-muted-foreground transition-colors hover:text-foreground"
+            aria-label="Subscribe to projects RSS feed"
+          >
+            <Rss size={14} aria-hidden="true" />
+          </Link>
         }
       />
 
-      {/* Description Block */}
-      <div className="border-b bg-background p-3">
-        <SectionLabel className="mb-1.5">Overview</SectionLabel>
-        <p className="text-xs font-mono text-muted-foreground leading-relaxed mb-2">
+      <div className="mb-8 border-b bg-background px-6 py-7 sm:px-8">
+        <SectionLabel className="mb-2.5">Overview</SectionLabel>
+        <p className="max-w-xl text-sm leading-7 text-muted-foreground">
           I love building side projects that solve either my own or someone
           else's problems. Here is an extensive list of all the stuff I have
           built.
         </p>
-        <p className="text-xs font-mono text-muted-foreground">
-          <GreenArrow /> Want to collaborate?{" "}
-          <Link
-            href={LinkData.x}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground hover:text-green-500 transition-colors"
-          >
-            @{twitterUsername}
-          </Link>
-        </p>
-      </div>
 
-      {/* Warning Block */}
-      <div className="border-b bg-background p-3">
-        <div className="flex items-start gap-2">
-          <AlertTriangle
-            size={12}
-            className="text-yellow-500 mt-0.5 shrink-0"
-          />
-          <div>
-            <SectionLabel className="text-yellow-500 mb-1">
-              Warning
-            </SectionLabel>
-            <p className="text-xs font-mono text-muted-foreground">
-              Projects hosted on free services may enter hibernation mode.{" "}
+        <div className="mt-4 flex flex-col gap-2.5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:gap-5">
+          <p>
+            <AccentMark /> Want to collaborate?{" "}
+            <Link
+              href={LinkData.x.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground underline underline-offset-4 transition-colors hover:text-brand"
+            >
+              {LinkData.x.handle}
+            </Link>
+          </p>
+          <p className="flex items-start gap-1.5">
+            <AlertTriangle size={12} className="mt-0.5 shrink-0" />
+            <span>
+              Free-hosted projects may need a moment to wake.{" "}
               <Link
                 href={LinkData.mail}
-                className="inline-flex items-center gap-1 text-foreground hover:text-green-500 transition-colors"
+                className="inline-flex items-center gap-1 text-foreground underline underline-offset-4 transition-colors hover:text-brand"
               >
                 contact me <Mail size={10} />
               </Link>
-            </p>
-          </div>
+            </span>
+          </p>
         </div>
       </div>
 
       {/* Project List */}
-      <div className="mt-8">
+      <div>
         {ProjectData.length === 0 ? (
           <div className="bg-background p-6 text-center">
             <p className="text-sm font-mono text-muted-foreground mt-2">
-              → No projects found
+              No projects found
             </p>
             <p className="text-xs font-mono text-muted-foreground mt-1">
               Check back soon for new builds!
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px p-px">
+          <div className="flex flex-col gap-4 px-6 sm:px-8">
             {ProjectData.map((project) => (
-              <div
-                key={project.slug || project.title}
-                className="bg-background p-2"
-              >
-                <ProjectCard {...project} />
-              </div>
+              <ProjectCard key={project.slug || project.title} {...project} />
             ))}
           </div>
         )}
       </div>
 
-      <div className="border-b bg-background px-3 py-2">
-        <span className="text-xs font-mono text-muted-foreground">
+      <div className="mt-8 border-y bg-background px-6 py-4 sm:px-8">
+        <span className="text-xs text-muted-foreground">
           {ProjectData.length} projects
         </span>
       </div>

@@ -1,118 +1,35 @@
-import React from "react";
-import { LinkData, GITHUB_USERNAME } from "@/config/personal.config";
-import { Mail, Github, Twitter, Linkedin } from "lucide-react";
+import { GITHUB_USERNAME, LinkData } from "@/config/personal.config";
+import { GitHubIcon } from "@/components/ui/brand-icons";
 import Link from "next/link";
-import { GreenArrow,
-AvailabilityDot,
-SectionLabel, } from "@/components/ui/display";
 
 const currentYear = new Date().getFullYear();
 
 export const Footer = () => {
   return (
-    <footer className="mt-8 text-sm w-full flex-shrink-0 border-t">
-
-      {/* Main Footer Content */}
-      <div className="">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px">
-          <div className="bg-background p-3 border-b md:border-r md:border-b-0">
-            <SectionLabel className="mb-2">Connect</SectionLabel>
-            <div className="flex items-center gap-1">
-              <Link
-                href={LinkData.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors p-2"
-                aria-label="GitHub"
-              >
-                <Github size={14} />
-              </Link>
-              <Link
-                href={LinkData.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors p-2"
-                aria-label="X (Twitter)"
-              >
-                <Twitter size={14} />
-              </Link>
-              <Link
-                href={LinkData.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors p-2"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={14} />
-              </Link>
-              <Link
-                href={LinkData.mail}
-                className="text-muted-foreground hover:text-foreground transition-colors p-2"
-                aria-label="Email"
-              >
-                <Mail size={14} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="bg-background p-3 border-b md:border-r md:border-b-0">
-            <SectionLabel className="mb-2">Sitemap</SectionLabel>
-            <div className="flex flex-wrap gap-x-3 gap-y-1">
-              <Link href="/" className="text-xs font-mono text-muted-foreground hover:text-green-500 transition-colors">
-                <GreenArrow /> home
-              </Link>
-              <Link href="/projects" className="text-xs font-mono text-muted-foreground hover:text-green-500 transition-colors">
-                <GreenArrow /> projects
-              </Link>
-              <Link href="/blogs" className="text-xs font-mono text-muted-foreground hover:text-green-500 transition-colors">
-                <GreenArrow /> blogs
-              </Link>
-              <Link href="/pow" className="text-xs font-mono text-muted-foreground hover:text-green-500 transition-colors">
-                <GreenArrow /> proof of work
-              </Link>
-              <Link href="/rss.xml" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-muted-foreground hover:text-green-500 transition-colors">
-                <GreenArrow /> rss
-              </Link>
-            </div>
-          </div>
-
-          <div className="bg-background p-3">
-            <SectionLabel className="mb-2">Status</SectionLabel>
-            <div className="space-y-1">
-              <p className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
-                <AvailabilityDot />
-                available for work
-              </p>
-              <p className="text-xs font-mono text-muted-foreground">
-                <GreenArrow /> {LinkData.gmail}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Copyright Bar */}
-      <div className="border-y bg-background px-3 py-2 flex items-center justify-between">
-        <p className="text-xs font-mono text-muted-foreground flex items-center gap-1">
+    <footer className="mt-12 w-full shrink-0 border-t">
+      <div className="flex items-center justify-between px-6 py-4 text-xs text-muted-foreground sm:px-8">
+        <p className="flex items-center gap-1">
           <span>© {currentYear}</span>
-          <span className="text-muted-foreground">|</span>
-          <span>built by </span>
-          <Link href={LinkData.x} target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
-            @{LinkData.x.split("/").pop()}
-          </Link>
-        </p>
-        <p className="text-xs font-mono text-muted-foreground flex items-center gap-1">
-          <span className="hidden sm:inline">open source on</span>
+          <span aria-hidden="true">·</span>
           <Link
-            href={`https://github.com/${GITHUB_USERNAME}/iditya.dev`}
+            href={LinkData.x.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-green-500 transition-colors flex items-center gap-1"
+            className="transition-colors hover:text-foreground"
           >
-            <Github size={12} />
-            <span className="hidden sm:inline">github</span>
+            {LinkData.x.handle}
           </Link>
         </p>
+        <Link
+          href={`https://github.com/${GITHUB_USERNAME}/iditya.dev`}
+          aria-label="View this site's source code on GitHub"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-1 transition-colors hover:text-foreground"
+        >
+          <GitHubIcon size={12} aria-hidden="true" />
+          <span className="hidden sm:inline">source</span>
+        </Link>
       </div>
     </footer>
   );

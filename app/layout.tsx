@@ -5,6 +5,7 @@ import { CommandMenuWrapper } from "@/components/cmdk/command-menu-wrapper";
 import { CommandHint } from "@/components/cmdk/command-hint";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { siteConfig } from "@/config/site.config";
+import { LinkData } from "@/config/personal.config";
 import { Analytics } from "@vercel/analytics/next";
 import "@/styles/globals.css";
 import { ViewTransitions } from "next-view-transitions";
@@ -34,8 +35,6 @@ export const metadata: Metadata = {
   ],
   creator: siteConfig.creator.name,
 
-  icons: siteConfig.favicon,
-
   // OpenGraph metadata
   openGraph: {
     title: siteConfig.title,
@@ -45,8 +44,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImage,
-        width: 1800,
-        height: 1000,
+        width: 1200,
+        height: 630,
         alt: siteConfig.name,
       },
     ],
@@ -57,13 +56,14 @@ export const metadata: Metadata = {
   // Twitter metadata
   twitter: {
     card: "summary_large_image",
-    site: siteConfig.creator.url,
+    site: LinkData.x.handle,
+    creator: LinkData.x.handle,
     title: siteConfig.title,
     description: siteConfig.description,
     images: {
       url: siteConfig.ogImage,
-      width: 1800,
-      height: 1000,
+      width: 1200,
+      height: 630,
       alt: siteConfig.name,
     },
   },
@@ -111,7 +111,7 @@ export default function RootLayout({
           />
         </head>
         <body
-          className={`${fontSans.variable} ${fontMono.variable} font-mono antialiased bg-background text-foreground`}
+          className={`${fontSans.variable} ${fontMono.variable} bg-canvas font-sans text-foreground antialiased`}
           suppressHydrationWarning
         >
           <ThemeProvider attribute="class" defaultTheme="dark">

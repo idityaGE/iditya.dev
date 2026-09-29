@@ -1,54 +1,47 @@
-import { Feed } from 'feed';
+import { Feed } from "feed";
+import { ProjectData } from "@/config/project.config";
 import { siteConfig } from "@/config/site.config";
-import { getAllBlogPostsMeta } from '@/lib/mdx';
-import { ProjectData } from '@/config/project.config';
+import { getAllPublishedBlogPosts } from "@/features/blog/posts";
+import { getImageSrc } from "@/lib/utils";
 
-/**
- * Creates a base feed with common settings
- */
 function createBaseFeed(options: {
   title: string;
   description: string;
   path: string;
 }) {
-  const basePath = options.path ? `${options.path}/` : '';
+  const basePath = options.path ? `${options.path}/` : "";
+
   return new Feed({
     title: options.title,
     description: options.description,
-    id: `${siteConfig.siteUrl}/${options.path}`,
-    link: `${siteConfig.siteUrl}/${options.path}`,
-    image: siteConfig.favicon.apple,
-    favicon: `${siteConfig.siteUrl}/favicon.png`,
+    id: new URL(options.path, siteConfig.siteUrl).href,
+    link: new URL(options.path, siteConfig.siteUrl).href,
+    image: new URL("/apple-icon.png", siteConfig.siteUrl).href,
+    favicon: new URL("/icon.svg", siteConfig.siteUrl).href,
     copyright: `All rights reserved ${new Date().getFullYear()}, ${siteConfig.creator.name}`,
     feedLinks: {
-      rss2: `${siteConfig.siteUrl}/${basePath}rss.xml`,
-      json: `${siteConfig.siteUrl}/${basePath}rss.json`,
-      atom: `${siteConfig.siteUrl}/${basePath}atom.xml`
+      rss2: new URL(`/${basePath}rss.xml`, siteConfig.siteUrl).href,
+      json: new URL(`/${basePath}rss.json`, siteConfig.siteUrl).href,
+      atom: new URL(`/${basePath}atom.xml`, siteConfig.siteUrl).href,
     },
     author: {
       name: siteConfig.creator.name,
       email: siteConfig.creator.email,
-      link: siteConfig.creator.url
-    }
+      link: siteConfig.creator.url,
+    },
   });
 }
 
-/**
- * Adds blog posts to a feed
- */
-async function addBlogPostsToFeed(feed: Feed, options: { addCategoryPrefix?: boolean } = {}) {
-  const blogs = await getAllBlogPostsMeta();
-  
-  blogs.forEach(blog => {
-    if (!blog) return;
-    
-    // Convert relative image URL to absolute - use lightImage for RSS feeds
-    const imageUrl = blog.lightImage?.startsWith('http') 
-      ? blog.lightImage 
-      : blog.lightImage 
-        ? `${siteConfig.siteUrl}${blog.lightImage}` 
-        : undefined;
-    
+async function addBlogPostsToFeed(
+  feed: Feed,
+  options: { addCategoryPrefix?: boolean } = {},
+) {
+  const blogs = await getAllPublishedBlogPosts();
+
+  for (const blog of blogs) {
+    const path = getImageSrc(blog.lightImage);
+    const image = path ? new URL(path, siteConfig.siteUrl).href : undefined;
+
     feed.addItem({
       title: options.addCategoryPrefix ? `[Blog] ${blog.title}` : blog.title,
       id: `${siteConfig.siteUrl}/blogs/${blog.slug}`,
@@ -59,30 +52,27 @@ async function addBlogPostsToFeed(feed: Feed, options: { addCategoryPrefix?: boo
         {
           name: blog.author || siteConfig.creator.name,
           email: siteConfig.creator.email,
-          link: siteConfig.creator.url
-        }
+          link: siteConfig.creator.url,
+        },
       ],
       date: new Date(blog.date),
-      image: imageUrl,
+      image,
       category: options.addCategoryPrefix ? [{ name: "Blog" }] : undefined,
     });
-  });
+  }
 }
 
-/**
- * Adds projects to a feed
- */
-function addProjectsToFeed(feed: Feed, options: { addCategoryPrefix?: boolean } = {}) {
-  ProjectData.forEach(project => {
-    // Convert relative image URL to absolute
-    const imageUrl = project.images?.[0]?.startsWith('http') 
-      ? project.images[0] 
-      : project.images?.[0] 
-        ? `${siteConfig.siteUrl}${project.images[0]}` 
-        : undefined;
-    
+function addProjectsToFeed(
+  feed: Feed,
+  options: { addCategoryPrefix?: boolean } = {},
+) {
+  for (const project of ProjectData) {
+    const image = new URL(project.images[0], siteConfig.siteUrl).href;
+
     feed.addItem({
-      title: options.addCategoryPrefix ? `[Project] ${project.title}` : project.title,
+      title: options.addCategoryPrefix
+        ? `[Project] ${project.title}`
+        : project.title,
       id: `${siteConfig.siteUrl}/projects/${project.slug}`,
       link: `${siteConfig.siteUrl}/projects/${project.slug}`,
       description: project.description,
@@ -91,91 +81,83 @@ function addProjectsToFeed(feed: Feed, options: { addCategoryPrefix?: boolean } 
         {
           name: siteConfig.creator.name,
           email: siteConfig.creator.email,
-          link: siteConfig.creator.url
-        }
+          link: siteConfig.creator.url,
+        },
       ],
-      date: new Date(), // Since projects don't have dates, use current date
-      image: imageUrl,
-      category: options.addCategoryPrefix 
-        ? [{ name: "Project" }, ...project.techStack.map(tech => ({ name: tech }))]
-        : project.techStack.map(tech => ({ name: tech })),
+      date: new Date(project.publishedAt),
+      image,
+      category: options.addCategoryPrefix
+        ? [
+            { name: "Project" },
+            ...project.techStack.map((tech) => ({ name: tech })),
+          ]
+        : project.techStack.map((tech) => ({ name: tech })),
     });
-  });
+  }
 }
 
-/**
- * Generates a blogs-only feed
- */
 export async function generateBlogsFeed() {
   const feed = createBaseFeed({
     title: `${siteConfig.name} Blogs`,
-    description: "Hey! I am Adi (Aditya), and this is my personal blog where I share my learnings, experiences, and thoughts on different topics.",
-    path: "blogs"
+    description:
+      "Hey! I am Adi (Aditya), and this is my personal blog where I share my learnings, experiences, and thoughts on different topics.",
+    path: "blogs",
   });
-  
+
   await addBlogPostsToFeed(feed);
-  
   return feed;
 }
 
-/**
- * Generates a projects-only feed
- */
 export async function generateProjectsFeed() {
   const feed = createBaseFeed({
     title: `${siteConfig.name} Projects`,
-    description: "Check out my latest projects. This feed includes personal projects, freelance work, and other development work I've done.",
-    path: "projects"
+    description:
+      "Check out my latest projects. This feed includes personal projects, freelance work, and other development work I've done.",
+    path: "projects",
   });
-  
+
   addProjectsToFeed(feed);
-  
   return feed;
 }
 
-/**
- * Generates a combined feed with both blogs and projects
- */
 export async function generateCombinedFeed() {
   const feed = createBaseFeed({
     title: siteConfig.name,
     description: siteConfig.description,
-    path: ""
+    path: "",
   });
-  
-  // Add blogs and projects with category prefixes
+
   await addBlogPostsToFeed(feed, { addCategoryPrefix: true });
   addProjectsToFeed(feed, { addCategoryPrefix: true });
-  
   return feed;
 }
 
-/**
- * Returns a properly formatted response for the requested feed format
- */
-export function formatFeedResponse(feed: Feed, format: 'rss' | 'atom' | 'json') {
+export function formatFeedResponse(
+  feed: Feed,
+  format: "rss" | "atom" | "json",
+) {
   let content: string;
   let contentType: string;
-  
+
   switch (format) {
-    case 'atom':
+    case "atom":
       content = feed.atom1();
-      contentType = 'application/atom+xml; charset=utf-8';
+      contentType = "application/atom+xml; charset=utf-8";
       break;
-    case 'json':
+    case "json":
       content = feed.json1();
-      contentType = 'application/json; charset=utf-8';
+      contentType = "application/json; charset=utf-8";
       break;
-    case 'rss':
+    case "rss":
     default:
       content = feed.rss2();
-      contentType = 'application/rss+xml; charset=utf-8';
+      contentType = "application/rss+xml; charset=utf-8";
       break;
   }
-  
+
   return new Response(content, {
     headers: {
-      'Content-Type': contentType,
-    }
+      "Content-Type": contentType,
+    },
   });
 }

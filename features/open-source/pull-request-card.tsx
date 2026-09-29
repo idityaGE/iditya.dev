@@ -33,7 +33,7 @@ export function PullRequestCard({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group/card block px-3 py-2 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+        "group/card block px-5 py-3 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
         embedded
           ? "bg-transparent"
           : "bg-background hover:bg-muted/30",
@@ -45,15 +45,15 @@ export function PullRequestCard({
 
         <div className="min-w-0">
           <div className="flex min-w-0 items-baseline gap-2">
-            <span className="shrink-0 font-mono text-[13px] font-bold leading-5 text-foreground transition-colors group-hover/card:text-green-500 group-hover/contribution:text-green-500">
+            <span className="shrink-0 font-mono text-xs font-semibold leading-5 text-foreground">
               #{pullRequest.number}
             </span>
-            <h3 className="min-w-0 flex-1 font-mono text-[13px] font-bold leading-5 text-foreground transition-colors group-hover/card:text-green-500 group-hover/contribution:text-green-500 sm:truncate">
+            <h3 className="min-w-0 flex-1 text-[13px] font-semibold leading-5 text-foreground sm:truncate">
               {pullRequest.title}
             </h3>
           </div>
 
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted-foreground">
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
             <StatusTag status={pullRequest.status} />
             <span>
               updated {dateFormatter.format(new Date(pullRequest.updatedAt))}
@@ -115,10 +115,10 @@ function StatusTag({ status }: { status: PullRequestStatus }) {
       size="sm"
       className={
         status === "merged"
-          ? "inline-flex shrink-0 items-center gap-1 border-[#8250df]/30 bg-[#8250df]/10 text-[#8250df] dark:border-[#a371f7]/35 dark:bg-[#a371f7]/10 dark:text-[#a371f7]"
+          ? "inline-flex shrink-0 items-center gap-1 border-[#6f42c1]/35 bg-[#6f42c1]/10 text-[#6f42c1] dark:border-[#c4a7ff]/40 dark:bg-[#c4a7ff]/10 dark:text-[#c4a7ff]"
           : status === "closed"
             ? "inline-flex shrink-0 items-center gap-1 border-destructive/30 bg-destructive/10 text-destructive"
-            : "inline-flex shrink-0 items-center gap-1 border-green-500/20 bg-green-500/10 text-green-500"
+            : "inline-flex shrink-0 items-center gap-1 border-brand/30 bg-brand/10 text-brand"
       }
     >
       {status}
@@ -128,7 +128,7 @@ function StatusTag({ status }: { status: PullRequestStatus }) {
 
 export function getStatusTextClass(status?: PullRequestStatus) {
   if (status === "merged") {
-    return "text-[#8250df] dark:text-[#a371f7]";
+    return "text-[#6f42c1] dark:text-[#c4a7ff]";
   }
 
   if (status === "closed") {
@@ -136,7 +136,7 @@ export function getStatusTextClass(status?: PullRequestStatus) {
   }
 
   if (status === "open") {
-    return "text-green-500";
+    return "text-brand";
   }
 
   return "text-foreground";

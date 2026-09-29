@@ -29,14 +29,11 @@ const GlobalError = ({
               <p className="text-xs text-red-500">
                 The application encountered an unexpected error.
               </p>
-              <div className="flex items-center gap-2 text-xs text-[oklch(0.75_0_0)]">
-                <span className="text-green-500">→</span>
-                <span>
-                  {process.env.NODE_ENV === "development"
-                    ? error.message || "an unexpected error occurred"
-                    : "something went wrong. please try again."}
-                </span>
-              </div>
+              <p className="text-xs text-[oklch(0.75_0_0)]">
+                {process.env.NODE_ENV === "development"
+                  ? error.message || "an unexpected error occurred"
+                  : "something went wrong. please try again."}
+              </p>
               {error.digest && (
                 <p className="text-xs text-[oklch(0.75_0_0)]">
                   digest: {error.digest}
@@ -48,13 +45,13 @@ const GlobalError = ({
             <div className="border-t border-[rgb(255_255_255/0.18)] px-3 py-2 flex items-center justify-between bg-[oklch(0.21_0_0)]/20">
               <Link
                 href="/"
-                className="text-xs text-[oklch(0.75_0_0)] hover:text-green-500 transition-colors flex items-center gap-1.5"
+                className="text-xs text-[oklch(0.75_0_0)] hover:text-brand transition-colors flex items-center gap-1.5"
               >
                 Return home
               </Link>
               <button
                 onClick={() => reset()}
-                className="text-xs text-[oklch(0.75_0_0)] hover:text-green-500 transition-colors flex items-center gap-1.5"
+                className="text-xs text-[oklch(0.75_0_0)] hover:text-brand transition-colors flex items-center gap-1.5"
               >
                 Retry
               </button>

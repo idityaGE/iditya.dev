@@ -2,7 +2,8 @@
 
 import { cn, generateSlug } from "@/lib/utils";
 import { Check, Link } from "lucide-react";
-import React, { useState } from "react";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+import React from "react";
 
 export const HeadingWithAnchor = ({
   level,
@@ -16,17 +17,12 @@ export const HeadingWithAnchor = ({
   const content = typeof children === "string" ? children : "";
   const slug = generateSlug(content);
   const Component = `h${level}` as keyof React.JSX.IntrinsicElements;
-  const [copied, setCopied] = useState(false);
+  const { copy, copiedKey } = useCopyToClipboard();
+  const copied = copiedKey === "anchor";
 
-  const copyToClipboard = () => {
-    try {
-      const url = `${window.location.origin}${window.location.pathname}#${slug}`;
-      navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard API unavailable
-    }
+  const copyToClipboard = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#${slug}`;
+    await copy(url, "anchor");
   };
 
   const scrollToHeading = () => {

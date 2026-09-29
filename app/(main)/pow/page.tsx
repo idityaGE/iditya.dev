@@ -2,9 +2,11 @@ import { Construction } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { GreenArrow,
-SectionLabel,
-Tag, } from "@/components/ui/display";
+import {
+  AccentMark,
+  SectionLabel,
+  Tag,
+} from "@/components/ui/display";
 
 export const metadata: Metadata = {
   title: "Proof of Work",
@@ -76,12 +78,12 @@ const CategoryCard = ({ category }: { category: PoWCategory }) => {
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2 min-w-0">
           {isAvailable ? (
-            <GreenArrow className="mt-0.5" />
+            <AccentMark className="mt-1" />
           ) : (
             <Construction size={12} className="text-muted-foreground flex-shrink-0 mt-0.5" />
           )}
           <div className="min-w-0">
-            <h2 className={`text-xs font-mono font-bold ${isAvailable ? "group-hover:text-green-500" : ""} transition-colors`}>
+            <h2 className={`text-xs font-mono font-bold ${isAvailable ? "group-hover:text-brand" : ""} transition-colors`}>
               {category.title}
             </h2>
             <p className="text-xs font-mono text-muted-foreground mt-0.5">
@@ -92,7 +94,7 @@ const CategoryCard = ({ category }: { category: PoWCategory }) => {
         <Tag
           size="sm"
           className={isAvailable
-            ? "bg-green-500/10 text-green-500 border-green-500/20 flex-shrink-0"
+            ? "bg-brand/10 text-brand border-brand/20 flex-shrink-0"
             : "flex-shrink-0"
           }
         >

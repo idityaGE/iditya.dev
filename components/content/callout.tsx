@@ -19,10 +19,10 @@ const admonitionConfig = {
     icon: Info,
   },
   tip: {
-    bgColor: "bg-green-50 dark:bg-green-950/30",
-    borderColor: "border-green-200 dark:border-green-800",
-    textColor: "text-green-700 dark:text-green-300",
-    iconColor: "text-green-600 dark:text-green-400",
+    bgColor: "bg-brand/10",
+    borderColor: "border-brand/30",
+    textColor: "text-brand",
+    iconColor: "text-brand",
     icon: Lightbulb,
   },
   info: {
@@ -80,16 +80,9 @@ export function Callout({
   className,
   ...props
 }: CalloutProps) {
-  // Map "default" to "note"
   const resolvedType: AdmonitionType = type === "default" ? "note" : type;
   const config = admonitionConfig[resolvedType] || admonitionConfig.note;
 
-  // Handle custom icon: if it's a React element (old prop), use it directly.
-  // If it's a component type (new Admonition props usually pass type), handle that.
-  // The provided implementation expected `icon: ComponentType`.
-  // The old `Callout` usage passed `icon?: ReactNode`.
-  // I will check if `icon` is provided. If it is a valid element, render it.
-  // If not, render the config icon.
 
   const ConfigIcon = config.icon;
 

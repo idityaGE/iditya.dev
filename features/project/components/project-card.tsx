@@ -1,9 +1,8 @@
-import type { ProjectCardProps } from "@/types";
+import type { Project } from "@/config/project.config";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
-import { ProjectButtons } from "../utils/project-card-utils";
-import { GreenArrow,
-Tag, } from "@/components/ui/display";
+import { ProjectButtons } from "./project-card-parts";
+import { Tag } from "@/components/ui/display";
 import { BLUR_DATA_URL } from "@/lib/utils";
 
 const ProjectCard = ({
@@ -14,94 +13,104 @@ const ProjectCard = ({
   githubLink,
   techStack,
   slug,
-}: ProjectCardProps) => {
+}: Project) => {
   const projectUrl = `/projects/${slug}`;
   const projectAriaLabel = `View details of ${title} project`;
+  const visibleTech = techStack.slice(0, 3);
 
   return (
-    <div className="relative group/project-card">
-      {/* Shadow layer that stays in place */}
-      <div className="absolute inset-0 border bg-muted opacity-0 group-hover/project-card:opacity-100 transition-opacity duration-200" />
+    <article className="group/project-card">
 
-      {/* Main card that moves on hover */}
-      <div className="relative w-full h-full overflow-hidden border bg-background transition-transform duration-200 group-hover/project-card:-translate-x-1 group-hover/project-card:-translate-y-1">
-
-        {/* Image Section */}
-        <div className="w-full aspect-[10/5] overflow-hidden border-b">
-          <Link href={projectUrl} aria-label={projectAriaLabel}>
-            <Image
-              src={images[0]}
-              width={400}
-              height={200}
-              alt={`${title} project screenshot`}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="w-full aspect-[10/5] object-cover"
-              style={{ viewTransitionName: `project-image-${slug}` } as React.CSSProperties}
-              placeholder="blur"
-              blurDataURL={BLUR_DATA_URL}
-            />
+      <div className="relative flex flex-col-reverse overflow-hidden border bg-background transition-colors hover:bg-muted/30 sm:grid sm:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="flex min-h-48 flex-col p-4 sm:p-5">
+          <Link
+            href={projectUrl}
+            aria-label={projectAriaLabel}
+            className="w-fit focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <h2
+              className="text-base font-semibold leading-snug transition-colors"
+              style={
+                {
+                  viewTransitionName: `project-title-${slug}`,
+                } as React.CSSProperties
+              }
+            >
+              {title}
+            </h2>
           </Link>
-        </div>
 
-        {/* Content */}
-        <div className="p-2.5">
-          <div className="flex items-start gap-2 mb-2">
-            <GreenArrow className="mt-0.5" />
-            <Link href={projectUrl} aria-label={projectAriaLabel}>
-              <h2
-                className="text-sm font-mono font-bold leading-tight group-hover/project-card:text-green-500 transition-colors line-clamp-2"
-                style={{ viewTransitionName: `project-title-${slug}` } as React.CSSProperties}
-              >
-                {title}
-              </h2>
-            </Link>
-          </div>
           <p
-            className="text-xs font-mono text-muted-foreground line-clamp-2 pl-4"
-            style={{ viewTransitionName: `project-desc-${slug}` } as React.CSSProperties}
+            className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground"
+            style={
+              {
+                viewTransitionName: `project-desc-${slug}`,
+              } as React.CSSProperties
+            }
           >
             {description}
           </p>
-        </div>
 
-        {/* Tags & Links Grid */}
-        <div className="flex flex-col gap-px border-t">
-          {/* Tags Block */}
-          <div className="bg-background p-2 border-b">
-            <div
-              className="flex items-center gap-1 flex-wrap"
-              style={{ viewTransitionName: `project-tags-${slug}` } as React.CSSProperties}
-            >
-              {techStack.slice(0, 4).map((tag) => (
-                <Tag key={tag}>{tag}</Tag>
-              ))}
-              {techStack.length > 2 && <Tag>+{techStack.length - 2}</Tag>}
-            </div>
+          <div
+            className="mt-3 flex flex-wrap gap-1.5"
+            style={
+              {
+                viewTransitionName: `project-tags-${slug}`,
+              } as React.CSSProperties
+            }
+          >
+            {visibleTech.map((tag) => (
+              <Tag key={tag} size="sm" className="cursor-default">
+                {tag}
+              </Tag>
+            ))}
+            {techStack.length > visibleTech.length && (
+              <Tag size="sm" className="cursor-default">
+                +{techStack.length - visibleTech.length}
+              </Tag>
+            )}
           </div>
 
-          {/* Links Block */}
-          <div className="bg-background p-2">
+          <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-3">
             <ProjectButtons
               githubLink={githubLink}
               liveLink={liveLink}
               title={title}
               slug={slug}
             />
+            <Link
+              href={projectUrl}
+              className="ml-auto text-xs font-medium text-foreground underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground"
+            >
+              View project
+            </Link>
           </div>
         </div>
 
-        {/* Footer */}
-        <Link
-          href={projectUrl}
-          className="border-t px-2.5 py-1.5 flex items-center justify-between bg-muted/20 hover:bg-muted/40 transition-colors"
-        >
-          <span className="text-xs font-mono text-muted-foreground">
-            View project
-          </span>
-          <span className="text-xs font-mono text-green-500">View →</span>
-        </Link>
+        <div className="relative aspect-[5/2] overflow-hidden border-b bg-background sm:aspect-auto sm:min-h-full sm:border-b-0 sm:border-l">
+          <Link
+            href={projectUrl}
+            aria-label={projectAriaLabel}
+            className="absolute inset-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-foreground"
+          >
+            <Image
+              src={images[0]}
+              fill
+              alt={`${title} project screenshot`}
+              sizes="(max-width: 639px) calc(100vw - 56px), 320px"
+              className="object-cover"
+              style={
+                {
+                  viewTransitionName: `project-image-${slug}`,
+                } as React.CSSProperties
+              }
+              placeholder="blur"
+              blurDataURL={BLUR_DATA_URL}
+            />
+          </Link>
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 

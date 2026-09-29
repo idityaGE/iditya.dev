@@ -41,10 +41,10 @@ export const YouTube = ({ id }: { id: string }) => {
             <div className="absolute inset-0 bg-background/40 group-hover:bg-background/20 transition-colors" />
             {/* Play button */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-14 h-14 border bg-background/80 group-hover:bg-green-500/10 group-hover:border-green-500/50 flex items-center justify-center transition-colors">
+              <div className="w-14 h-14 border bg-background/80 group-hover:bg-brand/10 group-hover:border-brand/50 flex items-center justify-center transition-colors">
                 <Play
                   size={24}
-                  className="text-foreground group-hover:text-green-500 transition-colors ml-0.5"
+                  className="text-foreground group-hover:text-brand transition-colors ml-0.5"
                 />
               </div>
             </div>

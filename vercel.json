@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "bun run build",
+  "outputDirectory": "out",
+  "trailingSlash": true,
   "git": {
     "deploymentEnabled": {
       "dev": false

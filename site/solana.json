@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Solana Token Launchpad",
+    "description": "A full-fledged token launchpad built on Solana for creating and deploying SPL tokens.",
+    "github": "https://github.com/idityaGE/Solana-Token-Lauchpad",
+    "tag": "project"
+  },
+  {
+    "title": "WEB-3 Learning Journey",
+    "description": "Documentation and code from my Web3 learning path, covering concepts from basics to advanced.",
+    "github": "https://github.com/idityaGE/WEB-3",
+    "tag": "learning"
+  },
+  {
+    "title": "Escrow Program",
+    "description": "Escrow program implementation demonstrating secure token swaps on Solana.",
+    "github": "https://github.com/idityaGE/solana-programs",
+    "tag": "program"
+  },
+  {
+    "title": "Solana Bootcamp",
+    "description": "Projects and assignments completed during YouTube bootcamp sessions.",
+    "github": "https://github.com/idityaGE/solana_bootcamp",
+    "tag": "bootcamp"
+  },
+  {
+    "title": "Geyser Plugin Scaffold",
+    "description": "Experimental scaffold for building Solana Geyser plugins for real-time data streaming.",
+    "github": "https://github.com/idityaGE/solana-geyser-plugin-scaffold",
+    "tag": "experiment"
+  },
+  {
+    "title": "Cheap Data Store on Solana",
+    "description": "Experiment exploring cost-effective data storage solutions on the Solana blockchain.",
+    "github": "https://github.com/idityaGE/cheap-data-store-on-solana",
+    "tag": "experiment"
+  }
+]

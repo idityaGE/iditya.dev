@@ -1,0 +1,128 @@
+[
+  {
+    "repo": "sphinx-doc/sphinx",
+    "number": 14707,
+    "title": "Document `add_config_value` configuration types",
+    "html_url": "https://github.com/sphinx-doc/sphinx/pull/14707",
+    "status": "open"
+  },
+  {
+    "repo": "DilawarShafiq/unworldly",
+    "number": 15,
+    "title": "docs: add shell completion setup",
+    "html_url": "https://github.com/DilawarShafiq/unworldly/pull/15",
+    "status": "open"
+  },
+  {
+    "repo": "DilawarShafiq/unworldly",
+    "number": 16,
+    "title": "test: cover saved log tamper detection",
+    "html_url": "https://github.com/DilawarShafiq/unworldly/pull/16",
+    "status": "open"
+  },
+  {
+    "repo": "open-telemetry/opentelemetry-collector-contrib",
+    "number": 51523,
+    "title": "[receiver/azuremonitor] log metric data point delay",
+    "html_url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/51523",
+    "status": "merged"
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "number": 69480,
+    "title": "DOC: document color parameter in DataFrame.plot",
+    "html_url": "https://github.com/pandas-dev/pandas/pull/69480",
+    "status": "merged"
+  },
+  {
+    "repo": "m3db/m3",
+    "number": 4401,
+    "title": "[dbnode] Write datapoints with same ts/value/annotation but different time unit",
+    "html_url": "https://github.com/m3db/m3/pull/4401",
+    "status": "merged"
+  },
+  {
+    "repo": "m3db/m3",
+    "number": 4398,
+    "title": "[docs] Fix invalid namespace retention option name",
+    "html_url": "https://github.com/m3db/m3/pull/4398",
+    "status": "merged"
+  },
+  {
+    "repo": "m3db/m3",
+    "number": 4399,
+    "title": "[docs] Replace removed carbon ingester debug option in graphite how to",
+    "html_url": "https://github.com/m3db/m3/pull/4399",
+    "status": "merged"
+  },
+  {
+    "repo": "m3db/m3",
+    "number": 4402,
+    "title": "[client] Fix infinite loop in topology generator for consistency prop tests",
+    "html_url": "https://github.com/m3db/m3/pull/4402",
+    "status": "merged"
+  },
+  {
+    "repo": "m3db/m3",
+    "number": 4400,
+    "title": "Bump etcd image in vagrant manifest to a pullable 3.5 release",
+    "html_url": "https://github.com/m3db/m3/pull/4400",
+    "status": "merged"
+  },
+  {
+    "repo": "langfuse/codex-observability-plugin",
+    "number": 52,
+    "title": "fix: wire tracing provider and parse Codex user messages",
+    "html_url": "https://github.com/langfuse/codex-observability-plugin/pull/52",
+    "status": "closed"
+  },
+  {
+    "repo": "langfuse/opencode-observability-plugin",
+    "number": 27,
+    "title": "Link child sessions to parent traces",
+    "html_url": "https://github.com/langfuse/opencode-observability-plugin/pull/27",
+    "status": "merged"
+  },
+  {
+    "repo": "Pradeeprajpoot434680/PrevYearPaperApp",
+    "number": 3,
+    "title": "Role changed",
+    "html_url": "https://github.com/Pradeeprajpoot434680/PrevYearPaperApp/pull/3",
+    "status": "merged"
+  },
+  {
+    "repo": "Pradeeprajpoot434680/PrevYearPaperApp",
+    "number": 2,
+    "title": "style: add dark mode background to AddPaper form section",
+    "html_url": "https://github.com/Pradeeprajpoot434680/PrevYearPaperApp/pull/2",
+    "status": "merged"
+  },
+  {
+    "repo": "Pradeeprajpoot434680/PrevYearPaperApp",
+    "number": 1,
+    "title": "A whole new frontend",
+    "html_url": "https://github.com/Pradeeprajpoot434680/PrevYearPaperApp/pull/1",
+    "status": "merged"
+  },
+  {
+    "repo": "tauri-apps/tauri-docs",
+    "number": 3441,
+    "title": "fix(docs): correct malformed SVG path tag in Tauri documentation",
+    "html_url": "https://github.com/tauri-apps/tauri-docs/pull/3441",
+    "status": "merged"
+  },
+  {
+    "repo": "OWASP/Nest",
+    "number": 1047,
+    "title": "issue#1034: Enhance date formatting in Home component to support date ranges",
+    "html_url": "https://github.com/OWASP/Nest/pull/1047",
+    "status": "merged"
+  },
+  {
+    "repo": "OWASP/Nest",
+    "number": 1050,
+    "title": "Issue/#1028: Add padding to content lines of project details to align with statistics card",
+    "html_url": "https://github.com/OWASP/Nest/pull/1050",
+    "status": "merged"
+  }
+]

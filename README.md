@@ -13,6 +13,10 @@ bun run dev
 
 Open http://127.0.0.1:3000/. Changes rebuild the site; refresh the browser to see them. Pass `--port 4218` to use a different port.
 
+## Command menu
+
+Press **⌘ K** or **Ctrl K** to search pages, project stacks, article topics and actions. Use ↑ / ↓ to move, Enter to choose and Esc to close. Search for “shortcuts” to turn the single-letter keys on or off: H for home, P for projects, B for writing, W for proof of work and D for theme.
+
 ## Content
 
 - `site/` contains the page templates, home sections, project notes, card illustrations and the public contribution snapshot. The to-do page links to completed work rather than importing private Notion notes.

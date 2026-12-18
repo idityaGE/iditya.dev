@@ -1,1 +1,24 @@
-<div role="tooltip" id="hint" hidden><strong></strong><span></span></div><dialog aria-label="Search the site"><form method="dialog"><input aria-label="Search" type="search" placeholder="Search pages, projects, articles…" autofocus><button aria-label="Close"><svg aria-hidden="true" width="16" height="16" style="color:inherit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+<div role="tooltip" id="hint" hidden><strong></strong><span></span></div>
+<dialog id="commands" aria-label="Command menu">
+  <div class="command-search">
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    <input id="command-query" type="text" role="combobox" aria-label="Search commands and pages"
+      aria-controls="command-list" aria-expanded="true" aria-autocomplete="list" autofocus
+      autocomplete="off" autocapitalize="off" enterkeyhint="go" spellcheck="false"
+      placeholder="Search or type a command…">
+    <button type="button" id="command-close" aria-label="Close command menu"><kbd>esc</kbd></button>
+  </div>
+  <div class="command-scroll">
+    <div id="command-list" role="listbox" aria-label="Commands"><!-- commands --></div>
+    <div id="command-empty" hidden>
+      <strong>No matches</strong>
+      <p>Try “Linux”, “résumé” or “theme”.</p>
+      <button type="button">Clear search</button>
+    </div>
+  </div>
+  <div class="command-bar">
+    <span id="command-count" role="status"></span>
+    <span class="command-keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+    <button type="button" id="command-run"><span></span><kbd aria-hidden="true">↵</kbd></button>
+  </div>
+</dialog>

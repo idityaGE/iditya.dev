@@ -1,26 +1,37 @@
 const $ = (selector) => document.querySelector(selector);
 const root = document.documentElement;
 const hint = $("#hint");
-let active;
+const triggers = "[data-title], .actions .pill";
+let active, popup;
 function closeHint() {
-  hint.hidden = true;
-  active = null;
+  if (popup) popup.hidden = true;
+  active = popup = null;
 }
-function reveal(item) {
+function reveal(item, touch = false) {
+  if (item === active) return;
+  closeHint();
   active = item;
-  hint.querySelector("strong").textContent = item.dataset.title;
-  hint.querySelector("span").textContent = item.dataset.info;
-  hint.hidden = false;
+  popup = item.querySelector(".profile-peek") || hint;
+  if (popup === hint) {
+    hint.querySelector("strong").textContent = item.dataset.title;
+    hint.querySelector("span").textContent = item.dataset.info;
+  }
   const r = item.getBoundingClientRect();
-  const left = Math.min(
-    root.clientWidth - hint.offsetWidth - 10,
-    Math.max(10, (r.left + r.right - hint.offsetWidth) / 2),
-  );
-  hint.style.left = left + "px";
-  hint.style.top =
-    (r.top - hint.offsetHeight > 65 ? r.top - hint.offsetHeight - 10 : r.bottom + 10) + "px";
+  // On touch, leave the entire row available to switch between previews.
+  const anchor = touch && popup !== hint ? item.parentElement.getBoundingClientRect() : r;
+  const above = anchor.top - 60;
+  const below = innerHeight - anchor.bottom - 6;
+  const gap = popup === hint ? 10 : 0;
+  if (popup !== hint) popup.style.maxHeight = `${Math.max(above, below)}px`;
+  popup.hidden = false;
+  const { width, height } = popup.getBoundingClientRect();
+  const onTop = height + gap <= above || above > below;
+  const left = r.left + (r.width - width) / 2;
+  popup.style.left = `${Math.max(10, Math.min(root.clientWidth - width - 10, left))}px`;
+  popup.style.top = `${onTop ? anchor.top - height - gap : anchor.bottom + gap}px`;
+  popup.classList.toggle("below", !onTop);
 }
-for (const item of document.querySelectorAll("[data-title]")) {
+for (const item of document.querySelectorAll(triggers)) {
   item.addEventListener("pointerenter", (e) => {
     if (e.pointerType === "mouse") reveal(item);
   });
@@ -33,16 +44,16 @@ for (const item of document.querySelectorAll("[data-title]")) {
   item.addEventListener("blur", () => {
     if (item === active) closeHint();
   });
-  if (item.classList.contains("object"))
+  if (item.matches(".object, .actions a.pill"))
     item.addEventListener("click", (e) => {
       if (e.pointerType === "touch" && active !== item) {
         e.preventDefault();
-        reveal(item);
+        reveal(item, true);
       } else closeHint();
     });
 }
 document.addEventListener("pointerdown", (e) => {
-  if (!e.target.closest("[data-title]")) closeHint();
+  if (!e.target.closest(triggers)) closeHint();
 });
 const rail = document.getElementById("rail");
 const links = [...rail.querySelectorAll("a")];
@@ -190,6 +201,7 @@ if ($("#time")) {
   const hire = $("#hire"),
     hiring = $("#hiring");
   hire.onclick = () => {
+    closeHint();
     hiring.hidden = !hiring.hidden;
     hire.setAttribute("aria-expanded", String(!hiring.hidden));
   };
@@ -215,37 +227,165 @@ if ($("#time")) {
     setTimeout(() => chime.classList.remove("ring"), 720);
   };
 }
-const dialog = $("dialog"),
-  query = $("dialog input"),
-  matches = [...dialog.querySelectorAll("a")];
-function filter() {
-  const q = query.value.trim().toLowerCase();
-  for (const m of matches) m.hidden = !m.textContent.toLowerCase().includes(q);
-  $(".results p").hidden = matches.some((m) => !m.hidden);
+const dialog = $("#commands");
+const query = $("#command-query");
+const list = $("#command-list");
+const run = $("#command-run");
+const shortcutToggle = $('[data-action="shortcuts"] span');
+const shortcuts = new Map(
+  [...list.querySelectorAll("[data-key]")].map((row) => [row.dataset.key, row]),
+);
+const normalize = (text) =>
+  text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[-_\s]+/g, " ").trim();
+const commandGroups = [...list.children].map((group) => ({
+  group,
+  entries: [...group.querySelectorAll('[role="option"]')].map((row) => ({
+    row,
+    name: normalize(row.querySelector("span").textContent),
+    keywords: normalize([group.ariaLabel, row.dataset.keywords, row.getAttribute("href")].join(" ")),
+  })),
+}));
+let results = [];
+let selected;
+
+function selectCommand(row) {
+  selected?.setAttribute("aria-selected", "false");
+  selected = row;
+  run.disabled = !row;
+  if (!row) {
+    query.removeAttribute("aria-activedescendant");
+    run.querySelector("span").textContent = "No results";
+    return;
+  }
+  row.setAttribute("aria-selected", "true");
+  query.setAttribute("aria-activedescendant", row.id);
+  const action = row.dataset.action;
+  let label = "Open";
+  if (row.hasAttribute("download")) label = "Download";
+  else if (row.target === "_blank") label = "Open in new tab";
+  else if (action === "theme" || action === "shortcuts") label = "Toggle";
+  else if (action) label = "Copy";
+  run.querySelector("span").textContent = label;
+}
+
+function filterCommands() {
+  const text = normalize(query.value);
+  const terms = text.split(" ");
+  results = [];
+  // Keep related items together, but put title matches ahead of tag and stack matches.
+  for (const section of commandGroups) {
+    section.rank = Infinity;
+    for (const item of section.entries) {
+      const { row, name, keywords } = item;
+      row.hidden = !terms.every((word) => name.includes(word) || keywords.includes(word));
+      if (row.hidden) {
+        item.rank = Infinity;
+        continue;
+      }
+      item.rank = name === text ? 0 : name.startsWith(text) ? 1 : name.includes(text) ? 2 : 3;
+      section.rank = Math.min(section.rank, item.rank);
+    }
+    section.group.hidden = section.rank === Infinity;
+  }
+  const byRank = (a, b) => a.rank - b.rank;
+  for (const { group, entries } of commandGroups.toSorted(byRank)) {
+    if (group.hidden) continue;
+    list.append(group);
+    for (const { row } of entries.toSorted(byRank)) {
+      if (row.hidden) continue;
+      group.append(row);
+      results.push(row);
+    }
+  }
+  const noun = text ? "result" : "command";
+  $("#command-count").textContent = `${results.length} ${noun}${results.length === 1 ? "" : "s"}`;
+  $("#command-empty").hidden = results.length !== 0;
+  list.parentElement.scrollTop = 0;
+  selectCommand(results[0]);
+}
+function updateShortcuts() {
+  const enabled = localStorage.letterShortcuts !== "off";
+  shortcutToggle.textContent = `${enabled ? "Disable" : "Enable"} letter shortcuts`;
+  for (const [key, row] of shortcuts) {
+    row.querySelector("kbd").hidden = !enabled;
+    if (enabled) row.setAttribute("aria-keyshortcuts", key);
+    else row.removeAttribute("aria-keyshortcuts");
+  }
+}
+function fitCommands() {
+  dialog.style.setProperty("--available", `${window.visualViewport.height}px`);
 }
 function search() {
   closeHint();
+  updateShortcuts();
   query.value = "";
-  filter();
+  filterCommands();
+  fitCommands();
   dialog.showModal();
-  query.focus();
+  window.visualViewport.addEventListener("resize", fitCommands);
 }
+dialog.onclose = () => window.visualViewport.removeEventListener("resize", fitCommands);
+if (!/Mac|iPhone|iPad/.test(navigator.platform)) $("#search kbd").textContent = "Ctrl K";
 $("#search").onclick = search;
-query.oninput = filter;
-matches.forEach((a) => (a.onclick = () => dialog.close()));
+$("#command-close").onclick = () => dialog.close();
+$("#command-empty button").onclick = () => {
+  query.value = "";
+  filterCommands();
+  query.focus();
+};
+query.oninput = filterCommands;
+run.onclick = () => selected.click();
+list.onpointermove = (e) => {
+  const row = e.target.closest('[role="option"]');
+  if (e.pointerType === "mouse" && row && row !== selected) selectCommand(row);
+};
+list.onmousedown = (e) => e.preventDefault();
+list.onclick = (e) => {
+  const row = e.target.closest('[role="option"]');
+  if (!row) return;
+  const action = row.dataset.action;
+  if (action === "shortcuts") {
+    localStorage.letterShortcuts = localStorage.letterShortcuts === "off" ? "on" : "off";
+    updateShortcuts();
+    query.focus();
+    return;
+  }
+  dialog.close();
+  if (action === "theme") $("#theme").click();
+  if (action === "email") copyText($("#contact [data-copy]").dataset.copy);
+  if (action === "share") copyText(location.origin);
+  if (action === "link") copyText(location.href);
+};
 query.onkeydown = (e) => {
+  if (e.isComposing) return;
   if (e.key === "Enter") {
     e.preventDefault();
-    matches.find((m) => !m.hidden)?.click();
+    selected?.click();
   }
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  e.preventDefault();
+  if (!results.length) return;
+  const next = results.indexOf(selected) + (e.key === "ArrowDown" ? 1 : -1);
+  selectCommand(results[(next + results.length) % results.length]);
+  selected.scrollIntoView({ block: "nearest", behavior: "instant" });
 };
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeHint();
-  if (!$("#viewer").open && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+  if (e.defaultPrevented || e.isComposing || viewer.open || e.altKey) return;
+  const key = e.key.toUpperCase();
+  if (e.metaKey || e.ctrlKey) {
+    if (key !== "K" || e.shiftKey) return;
     e.preventDefault();
+    if (e.repeat) return;
     if (dialog.open) dialog.close();
     else search();
+    return;
   }
+  if (dialog.open || e.repeat || e.shiftKey || !shortcuts.has(key)) return;
+  if (e.target.closest("input, textarea, select, [contenteditable], [role=textbox], video")) return;
+  if (localStorage.letterShortcuts === "off") return;
+  e.preventDefault();
+  shortcuts.get(key).click();
 });
 
 const all = (s) => [...document.querySelectorAll(s)];

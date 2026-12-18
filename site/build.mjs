@@ -1,5 +1,6 @@
 import { constants, cpSync, copyFileSync, rmSync } from "node:fs";
 import { ProjectData } from "../config/project.config.ts";
+import { renderShareCard } from "./share-card.mjs";
 import {
   readFileSync as read,
   readdirSync as ls,
@@ -75,35 +76,97 @@ for (const f of ls("content/blogs")) {
 posts.sort((a, b) => b.date.localeCompare(a.date));
 const pj = (p) => "projects/" + p.slug,
   post = (p) => "blogs/" + p.slug;
-const pages = [
-  ["", "home"],
-  ["#about", "about me"],
-  ["projects", "projects"],
-  ["blogs", "writing · blogs"],
-  ["pow", "proof of work"],
-  ["pow/open-source", "open source"],
-  ["pow/web-3", "web3 · solana"],
-  ["#experience", "experience"],
-  ["rss", "rss feeds"],
-  ["todo", "to-do list"],
-  ["#contact", "contact"],
-  ...pjs.map((p) => [pj(p), p.title]),
-  ...posts.map((p) => [post(p), p.title]),
-];
+const commands = {
+  Pages: [
+    { name: "Home", icon: "House", path: "", key: "H" },
+    { name: "Projects", icon: "FolderKanban", path: "projects", key: "P", keywords: "case studies" },
+    { name: "Writing", icon: "Newspaper", path: "blogs", key: "B", keywords: "blogs articles posts" },
+    { name: "Proof of work", icon: "Award", path: "pow", key: "W", keywords: "pow" },
+  ],
+  Actions: [
+    { name: "Copy email address", icon: "Mail", action: "email", keywords: "contact mail" },
+    { name: "Download résumé", icon: "Download", path: "aditya_resume.pdf", keywords: "cv pdf" },
+    { name: "Toggle theme", icon: "Sun", action: "theme", key: "D", keywords: "light dark mode" },
+    { name: "Share portfolio", icon: "Share2", action: "share", keywords: "copy site link url" },
+    { name: "Copy page link", icon: "Link", action: "link", keywords: "current url" },
+    { name: "Letter shortcuts", icon: "Keyboard", action: "shortcuts", keywords: "keyboard hotkeys" },
+  ],
+  Explore: [
+    { name: "About me", icon: "UserRound", path: "#about" },
+    { name: "Experience", icon: "BriefcaseBusiness", path: "#experience", keywords: "jobs work" },
+    { name: "Contact", icon: "AtSign", path: "#contact" },
+    { name: "Open source", icon: "GitPullRequest", path: "pow/open-source", keywords: "contributions prs" },
+    { name: "Web3 · Solana", icon: "Layers", path: "pow/web-3" },
+    { name: "To-do list", icon: "ListChecks", path: "todo", keywords: "tasks" },
+    { name: "RSS feeds", icon: "Rss", path: "rss", keywords: "atom subscribe" },
+  ],
+  Social: [
+    { name: "GitHub", icon: "CodeXml", url: "https://github.com/idityaGE/" },
+    { name: "LinkedIn", icon: "Network", url: "https://www.linkedin.com/in/idityage/" },
+    { name: "X (Twitter)", icon: "MessagesSquare", url: "https://x.com/idityage" },
+  ],
+  Projects: pjs.map((p) => ({
+    name: p.title, icon: "SquareCode", path: pj(p), keywords: p.techStack.join(" "),
+  })),
+  Articles: posts.map((p) => ({
+    name: p.title, icon: "FileText", path: post(p), keywords: p.tags.join(" "),
+  })),
+};
+function commandRow({ name, icon, path, url, key, action, keywords = "" }, id) {
+  const tag = action ? "button" : "a";
+  const target = action ? `type="button" data-action="${action}"`
+    : url ? `href="${url}" target="_blank" rel="noopener noreferrer"`
+    : `href="${href(path)}"${path.endsWith(".pdf") ? " download" : ""}`;
+  const hint = key ? `<kbd aria-hidden="true">${key}</kbd>` : url ? outward : "";
+  return `<${tag} ${target} id="${id}" role="option" tabindex="-1" aria-selected="false"
+    data-keywords="${esc(keywords)}"${key ? ` data-key="${key}"` : ""}>
+    ${I(icon)}${action === "theme" ? I("Moon") : ""}<span>${esc(name)}</span>${hint}</${tag}>`;
+}
+const groups = Object.entries(commands).map(([name, rows]) =>
+  `<div role="group" aria-label="${name}"><div class="command-label" aria-hidden="true">${name}</div>
+    ${rows.map((row, i) => commandRow(row, `cmd-${name}-${i}`)).join("")}</div>`,
+);
 const drawer =
-  partial("search") +
-  `<div class="results">${pages.map(([s, t]) => link(s, esc(t) + arr)).join("")}<p hidden>No results. Try “Linux” or “QuickEdit”.</p></div></dialog><dialog id="viewer" aria-label="Image viewer"><form method="dialog"><button aria-label="Close image">${I("X")}</button></form><img alt=""><p></p></dialog><div class="toast mono" role="status"></div>`;
+  partial("search").replace("<!-- commands -->", () => groups.join("")) +
+  `<dialog id="viewer" aria-label="Image viewer"><form method="dialog"><button aria-label="Close image">${I("X")}</button></form><img alt=""><p></p></dialog><div class="toast mono" role="status"></div>`;
 const footer = partial("footer");
 const nav = partial("header");
 const routeList = [];
 function page(path, title, content, rail) {
+  const [section, slug] = path.split("/");
   const head = nav.replace(
-    `href="${href(path.split("/")[0])}"`,
-    path ? `aria-current="page" href="${href(path.split("/")[0])}"` : `href="${base}"`,
+    `href="${href(section)}"`,
+    path ? `aria-current="page" href="${href(section)}"` : `href="${base}"`,
   );
   const ticks = [["top", title], ...rail, ["contact", "contact"]];
-  const doc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/apple-icon.png"><link rel="alternate" type="application/rss+xml" href="/rss.xml"><link rel="canonical" href="${origin + href(path).slice(1)}"><title>${esc(title)} — Aditya Maurya</title><script>if(localStorage.theme==='light')document.documentElement.className='light'</script><link rel="stylesheet" href="${base}fonts.css"><link rel="stylesheet" href="${base}site.css"><link rel="stylesheet" href="${base}book.css"><link rel="stylesheet" href="${base}collection.css"><script defer src="${base}book.js"></script>${path === "projects/foccus" ? '<link rel="stylesheet" href="/focus.css"><script defer src="/focus.js"></script>' : ""}</head><body id="top"><div id="reading"></div><nav id="rail" aria-label="On this page">${ticks.map(([id, t]) => `<a href="#${id}" aria-label="${esc(t)}"><span>${esc(t)}</span></a>`).join("")}</nav><main>${head}${content}${footer}</main>${drawer}</body></html>`;
+  const canonical = origin + href(path).slice(1);
   mkdir(out + path, { recursive: true });
+  let shareImage = `${origin}og-image.png`;
+  let shareImageAlt = "Aditya Maurya, software engineer, in white on a black and electric blue gradient.";
+  if (section === "blogs" || section === "projects") {
+    const category = section === "blogs" ? "writing" : "projects";
+    const byline = slug ? `aditya maurya / ${category}` : "aditya maurya";
+    shareImage = `${canonical}og-image.png`;
+    shareImageAlt = esc(`${title} — ${byline}`);
+    save(`${out}${path}/og-image.png`, renderShareCard(title, byline));
+  }
+  const pageTitle = path ? `${esc(title)} — Aditya Maurya` : "Aditya Maurya — Software Engineer";
+  const doc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/apple-icon.png"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
+    <title>${pageTitle}</title>
+    <link rel="canonical" href="${canonical}">
+    <meta property="og:title" content="${pageTitle}">
+    <meta property="og:type" content="${path.startsWith("blogs/") ? "article" : "website"}">
+    <meta property="og:url" content="${canonical}">
+    <meta property="og:image" content="${shareImage}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${shareImageAlt}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${pageTitle}">
+    <meta name="twitter:image" content="${shareImage}">
+    <meta name="twitter:image:alt" content="${shareImageAlt}">
+    <script>if(localStorage.theme==='light')document.documentElement.className='light'</script><link rel="stylesheet" href="${base}fonts.css"><link rel="stylesheet" href="${base}site.css"><link rel="stylesheet" href="${base}book.css"><link rel="stylesheet" href="${base}collection.css"><script defer src="${base}book.js"></script>${path === "projects/foccus" ? '<link rel="stylesheet" href="/focus.css"><script defer src="/focus.js"></script>' : ""}</head><body id="top"><div id="reading"></div><nav id="rail" aria-label="On this page">${ticks.map(([id, t]) => `<a href="#${id}" aria-label="${esc(t)}"><span>${esc(t)}</span></a>`).join("")}</nav><main>${head}${content}${footer}</main>${drawer}</body></html>`;
   save(out + path + "/index.html", doc);
   routeList.push(href(path));
 }

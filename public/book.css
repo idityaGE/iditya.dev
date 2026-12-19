@@ -224,3 +224,72 @@ strong .profile-detail { display: inline; margin-left: 4px; }
 #peek-resume .profile-content { padding: 12px 18px; border-top: 1px solid var(--rule); }
 #peek-resume strong, #peek-hire strong { font-size: 16px; }
 #peek-hire .profile-content > .profile-detail { margin-top: 10px; }
+
+/* The portrait stays in the hero's layout, between the backdrop and the note. */
+.welcome-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  background: var(--canvas);
+}
+.portrait.greeting {
+  position: relative;
+  z-index: 19;
+  will-change: transform;
+}
+.welcome-frame {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  --size: min(234px, 51vw, 43svh);
+  width: var(--size);
+  height: var(--size);
+  z-index: 20;
+  pointer-events: none;
+  color: var(--ink);
+}
+.welcome-badge {
+  position: absolute;
+  left: calc(100% - 34px);
+  bottom: calc(100% - 36px);
+  width: max-content;
+  max-width: min(15.5em, (100vw - var(--size)) / 2 + 10px);
+  overflow-wrap: anywhere;
+  padding: 8px 15px;
+  background: var(--soft);
+  border: 1px solid var(--body);
+  border-radius: 19px 21px 19px 4px;
+  text-wrap: balance;
+  font: 400 clamp(18px, 1.5vw, 21px)/1.28 'Architects Daughter', cursive;
+  transform: rotate(2deg);
+  transform-origin: 0 100%;
+  animation: hello-ink .24s cubic-bezier(.2, .8, .3, 1.2) both;
+}
+.welcome-badge span:last-child { visibility: hidden; }
+.welcome-badge:has(span:last-child:not(:empty)) span:first-child::after {
+  content: "";
+  position: absolute;
+  height: 1em;
+  margin: .12em 0 0 1px;
+  border-left: 1px solid currentColor;
+}
+@media (max-width: 800px) {
+  .welcome-badge.returning {
+    left: auto;
+    --overhang: min(12vw, 64px);
+    right: calc(-1 * var(--overhang));
+    bottom: calc(100% - 16px);
+    max-width: min(15.5em, 50vw + var(--size) / 2 + var(--overhang) - 20px);
+    transform-origin: 85% 100%;
+  }
+}
+@keyframes hello-ink {
+  from { opacity: 0; transform: rotate(-5deg) scale(.8); }
+}
+@media (max-height: 420px) {
+  .welcome-badge { bottom: calc(100% - 20px); padding: 6px 13px; font-size: 17px; }
+}
+@media (max-height: 320px) {
+  .welcome-frame { --size: min(51vw, 34svh); }
+  .welcome-badge { font-size: 16px; }
+}

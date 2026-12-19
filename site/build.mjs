@@ -166,7 +166,7 @@ function page(path, title, content, rail) {
     <meta name="twitter:title" content="${pageTitle}">
     <meta name="twitter:image" content="${shareImage}">
     <meta name="twitter:image:alt" content="${shareImageAlt}">
-    <script>if(localStorage.theme==='light')document.documentElement.className='light'</script><link rel="stylesheet" href="${base}fonts.css"><link rel="stylesheet" href="${base}site.css"><link rel="stylesheet" href="${base}book.css"><link rel="stylesheet" href="${base}collection.css"><script defer src="${base}book.js"></script>${path === "projects/foccus" ? '<link rel="stylesheet" href="/focus.css"><script defer src="/focus.js"></script>' : ""}</head><body id="top"><div id="reading"></div><nav id="rail" aria-label="On this page">${ticks.map(([id, t]) => `<a href="#${id}" aria-label="${esc(t)}"><span>${esc(t)}</span></a>`).join("")}</nav><main>${head}${content}${footer}</main>${drawer}</body></html>`;
+    <script>try{if(localStorage.theme==='light')document.documentElement.className='light'}catch(e){if(e.name!=='SecurityError')throw e}</script><link rel="stylesheet" href="${base}fonts.css"><link rel="stylesheet" href="${base}site.css"><link rel="stylesheet" href="${base}book.css"><link rel="stylesheet" href="${base}collection.css"><script defer src="${base}book.js"></script>${path === "projects/foccus" ? '<link rel="stylesheet" href="/focus.css"><script defer src="/focus.js"></script>' : ""}</head><body id="top"><div id="reading"></div><nav id="rail" aria-label="On this page">${ticks.map(([id, t]) => `<a href="#${id}" aria-label="${esc(t)}"><span>${esc(t)}</span></a>`).join("")}</nav><main>${head}${content}${footer}</main>${drawer}</body></html>`;
   save(out + path + "/index.html", doc);
   routeList.push(href(path));
 }
@@ -273,7 +273,7 @@ const position = `<div class="position">
 const resumeLink = `<a href="/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open résumé (PDF)">résumé ${I("ArrowUpRight")}</a>`;
 const experience = `<section id="experience" tabindex="-1">${band}<div class="heading"><h2>experience</h2>${resumeLink}</div>${position}</section>`;
 const homeContent =
-  partial("intro") + selected + experience + partial("writing") + partial("contributions");
+  partial("intro") + partial("welcome") + selected + experience + partial("writing") + partial("contributions");
 page(
   "",
   "home",

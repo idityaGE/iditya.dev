@@ -1,0 +1,106 @@
+<div id="welcome" hidden>
+  <div class="welcome-shade"></div>
+  <div class="welcome-frame">
+    <div class="welcome-badge" role="status" aria-atomic="true">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
+<script>
+  (() => {
+    const welcome = document.getElementById('welcome');
+    const navigation = performance.getEntriesByType('navigation')[0];
+    const internal = document.referrer.startsWith(location.origin + '/');
+    if (location.hash || internal || navigation?.type === 'reload' || navigation?.type === 'back_forward') {
+      welcome.remove();
+      return;
+    }
+
+    let visits = 1;
+    try {
+      const key = 'iditya.visits';
+      const previous = Number(localStorage.getItem(key));
+      if (Number.isSafeInteger(previous) && previous > 0) visits = previous + 1;
+      localStorage.setItem(key, String(visits));
+    } catch (error) {
+      // Storage can be blocked or full. The greeting still works without it.
+      if (!(error instanceof DOMException)) throw error;
+    }
+
+    const badge = welcome.querySelector('.welcome-badge');
+    const notes = [
+      'we know each other now.',
+      'i saved you a seat.',
+      'the cat knows you, too.',
+      'make yourself at home.',
+      'you know the way around :)',
+      'we’re friends now.',
+    ];
+    let message = 'hi :)';
+    if (visits === 2) message = 'hey, welcome back!';
+    if (visits >= 3) {
+      const note = visits === 10 ? 'double digits! coffee?' : notes[(visits - 3) % notes.length];
+      message = `you’ve visited ${visits} times. ${note}`;
+    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const [typed, remaining] = badge.children;
+    badge.setAttribute('aria-label', message);
+    badge.classList.toggle('returning', visits > 1);
+    // Reserve the complete line breaks while the cursor advances.
+    if (still) typed.textContent = message;
+    else remaining.textContent = message;
+
+    const portrait = document.querySelector('.identity .portrait');
+    const frame = welcome.querySelector('.welcome-frame');
+    const shade = welcome.querySelector('.welcome-shade');
+    welcome.hidden = false;
+    portrait.classList.add('greeting');
+    const start = frame.getBoundingClientRect();
+    const end = portrait.getBoundingClientRect();
+    const dx = start.x - end.x + (start.width - end.width) / 2;
+    const dy = start.y - end.y + (start.height - end.height) / 2;
+    const centered = `translate(${dx}px, ${dy}px) scale(${start.width / end.width})`;
+    const hold = visits === 1 ? 1050 : visits === 2 ? 1400 : 2100;
+    const events = new AbortController();
+    let flight, timer, typing;
+    if (!still) {
+      const interval = visits === 1 ? 75 : Math.min(36, 1000 / message.length);
+      let cursor = 0;
+      function type() {
+        cursor++;
+        typed.textContent = message.slice(0, cursor);
+        remaining.textContent = message.slice(cursor);
+        if (cursor < message.length) typing = setTimeout(type, interval);
+      }
+      typing = setTimeout(type, 140);
+    }
+    function finish() {
+      events.abort();
+      clearTimeout(timer);
+      clearTimeout(typing);
+      flight?.cancel();
+      portrait.classList.remove('greeting');
+      portrait.style.removeProperty('transform');
+      welcome.remove();
+    }
+    const options = { passive: true, signal: events.signal };
+    for (const type of ['click', 'wheel', 'scroll', 'keydown', 'pagehide']) {
+      window.addEventListener(type, finish, options);
+    }
+    // Mobile browsers can dispatch resize during initial viewport setup.
+    const width = innerWidth, height = innerHeight;
+    window.addEventListener('resize', () => {
+      if (innerWidth !== width || innerHeight !== height) finish();
+    }, options);
+    portrait.style.transform = centered;
+    timer = setTimeout(() => {
+      if (still) return finish();
+      frame.animate({ opacity: [1, 0] }, { duration: 145, fill: 'forwards' });
+      shade.animate({ opacity: [1, 0] }, { delay: 120, duration: 390, fill: 'forwards' });
+      flight = portrait.animate([{ transform: centered }, { transform: 'none' }], {
+        delay: 100, duration: 610, easing: 'cubic-bezier(.65, 0, .16, 1)', fill: 'both',
+      });
+      flight.onfinish = finish;
+    }, hold);
+  })();
+</script>

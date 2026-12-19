@@ -248,6 +248,27 @@ import { makeCards } from "./cards.mjs";
 const { projectCard, articleCard } = makeCards({ I, esc, img, link, href, pj, post, media, date, base });
 const cards = pjs.map(projectCard);
 const selected = `<section id="projects" tabindex="-1">${band}<div class="heading"><h2>selected projects</h2>${link("projects", "all projects " + arr)}</div>${cards.slice(0, 3).join("")}</section>`;
+const duskerPosition = `<div class="position">
+  <div class="position-head">
+    <img src="${base}media/dusker.webp" alt="" width="50" height="50">
+    <div>
+      <h3><a href="https://dusker.ai" target="_blank" rel="noopener noreferrer">Dusker.ai ${I("ArrowUpRight", "muted", 16)}</a></h3>
+      <p>Model evaluation and platform engineering</p>
+    </div>
+    <div class="position-when">
+      <span><time datetime="2025-11">Nov 2025</time> – <time datetime="2026-03">Mar 2026</time></span>
+      <span>${I("Globe", "muted", 14)} hybrid</span>
+    </div>
+  </div>
+  <p class="position-lead">I contributed <strong>100+ accepted tasks</strong> across Terminal-Bench v1, v2, and v2.1. The tasks spanned multiple domains and ranged from medium to hard. Each challenged models with a problem they failed to solve.</p>
+  <details class="position-details">
+    <summary>what I shipped ${I("ChevronDown", "currentColor", 16)}</summary>
+    <ul>
+      <li>${I("Globe", "muted", 18)}<div><h4>Website and automation</h4><p>I built the new Dusker.ai website and automated internal workflows.</p></div></li>
+      <li>${I("Users", "muted", 18)}<div><h4>Expert and admin platform</h4><p>I built a platform where admins could recruit experts and assign them work.</p></div></li>
+    </ul>
+  </details>
+</div>`;
 const position = `<div class="position">
   <div class="position-head">
     <img src="${base}media/hooman.svg" alt="" width="50" height="50">
@@ -271,7 +292,8 @@ const position = `<div class="position">
   </details>
 </div>`;
 const resumeLink = `<a href="/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open résumé (PDF)">résumé ${I("ArrowUpRight")}</a>`;
-const experience = `<section id="experience" tabindex="-1">${band}<div class="heading"><h2>experience</h2>${resumeLink}</div>${position}</section>`;
+const positions = duskerPosition + position;
+const experience = `<section id="experience" tabindex="-1">${band}<div class="heading"><h2>experience</h2>${resumeLink}</div>${positions}</section>`;
 const homeContent =
   partial("intro") + partial("welcome") + selected + experience + partial("writing") + partial("contributions");
 page(
@@ -577,11 +599,11 @@ page(
       link("pow/open-source", "all contributions " + arr),
     ) +
     band +
-    group("work", "internship", position, resumeLink),
+    group("work", "experience", positions, resumeLink),
   [
     ["paths", "collections"],
     ["selected", "contributions"],
-    ["work", "internship"],
+    ["work", "experience"],
   ],
 );
 const repoGroups = Object.entries(repos).map(([name, items], i) =>

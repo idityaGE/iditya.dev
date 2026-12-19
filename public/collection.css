@@ -75,6 +75,7 @@
 }
 /* The same role appears on the homepage and in proof of work. */
 .position{padding:26px var(--g) 20px}
+.position+.position{border-top:1px solid var(--rim)}
 .position-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
 .position-head img{display:block;outline:1px solid var(--rim);outline-offset:-1px;border-radius:34%}
 .position-head h3{font:400 30px/1.08 var(--display);letter-spacing:-.012em}

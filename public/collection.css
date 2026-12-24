@@ -108,9 +108,9 @@
   .position-lead{margin-top:15px;font-size:15px}
 }
 /* The rail stays at the viewport edge on wide desktops. */
-#rail{left:12px;width:58px;top:50%;height:calc((var(--marks) - 1)*var(--step));--step:min(12px,3vh);display:block;transform:translateY(-50%)}
+#rail{left:0;width:58px;top:50%;height:calc((var(--marks) - 1)*var(--step));--step:min(12px,3vh);display:block;transform:translateY(-50%)}
 #rail a{position:absolute;left:0;top:calc(var(--index)*var(--step));height:calc(2 * var(--step));transform:translateY(-50%);width:58px}
-#rail a i,#rail i:after{display:none}#rail .notch{position:absolute;left:0;top:calc(var(--index)*var(--step));height:2px;transform:translateY(-1px);width:28px;background:color-mix(in srgb,var(--muted) 34%,var(--canvas));border-radius:2px;pointer-events:none;transition:width .16s ease-out,background-color .16s ease-out}
+#rail a i,#rail i:after{display:none}#rail .notch{position:absolute;left:0;top:calc(var(--index)*var(--step));height:2px;transform:translateY(-1px);width:28px;background:color-mix(in srgb,var(--muted) 34%,var(--canvas));border-radius:0 2px 2px 0;pointer-events:none;transition:width .16s ease-out,background-color .16s ease-out}
 #rail .notch[data-distance="2"]{width:36px}#rail .notch[data-distance="1"]{width:44px}#rail .notch[data-distance="0"]{width:56px;background:var(--ink)}#rail span{left:65px;top:50%;transform:translateY(-50%);white-space:nowrap;max-width:min(290px,40vw);overflow:hidden;text-overflow:ellipsis;border-radius:4px;padding:5px 8px;background:var(--soft);border:1px solid var(--rim)}#rail .notch.pointed{background:var(--amber);width:55px}
 @media(max-width:980px),(max-height:420px){#rail{display:none}}
 @media(prefers-reduced-motion:reduce){.wave em,.work-card,.writing,#rail .notch{transition:none}}
